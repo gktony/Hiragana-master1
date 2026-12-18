@@ -1,0 +1,2779 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Hiragana Master</title>
+  <meta name="description" content="Hiragana Master - Học tiếng Nhật toàn diện: Hiragana (104), Katakana (104), Kanji N5 (50), Kanji N4 (40) với phát âm chuẩn Nhật, Flashcard 3D, tập viết Canvas và Quiz cô lập nhóm chữ." />
+  <style>
+    /* =========================================================================
+       INLINE DESIGN TOKENS & UTILITY STYLES (OFFLINE-READY, ZERO CDN NEEDED)
+       ========================================================================= */
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --brand-50: #eef2ff;
+      --brand-100: #e0e7ff;
+      --brand-200: #c7d2fe;
+      --brand-500: #4f46e5;
+      --brand-600: #3730a3;
+      --brand-700: #312e81;
+      --brand-800: #272469;
+      --sakura-50: #fff1f2;
+      --sakura-100: #ffe4e6;
+      --sakura-200: #fecdd3;
+      --sakura-500: #f43f5e;
+      --sakura-600: #e11d48;
+      --emerald-50: #ecfdf5;
+      --emerald-200: #a7f3d0;
+      --emerald-600: #059669;
+      --emerald-700: #047857;
+      --amber-50: #fffbeb;
+      --amber-200: #fde68a;
+      --amber-700: #b45309;
+      --radius-lg: 14px;
+      --radius-xl: 18px;
+      --radius-2xl: 24px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 18px 42px rgba(15, 23, 42, 0.14);
+      --font-sans: "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-jp: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", "Meiryo", system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-jp { font-family: var(--font-jp); }
+    button, select, input { font-family: inherit; }
+    button { cursor: pointer; }
+    .hidden { display: none !important; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
+
+    /* Layout Helpers */
+    .container { max-width: 1120px; margin: 0 auto; width: 100%; padding: 0 12px; }
+    @media (min-width: 640px) { .container { padding: 0 24px; } }
+    main { flex: 1; padding: 18px 0 36px; }
+
+    /* Header (3-row compact mobile-first) */
+    header {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .header-inner { padding: 10px 0; display: flex; flex-direction: column; gap: 10px; }
+    .header-row-1 { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand-group { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .logo-box {
+      width: 40px; height: 40px; border-radius: 12px; flex-shrink: 0;
+      background: var(--brand-600); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; font-weight: 700; box-shadow: var(--shadow-sm);
+    }
+    .brand-title { font-size: 16px; font-weight: 800; margin: 0; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-sub { font-size: 11px; color: var(--text-muted); margin: 2px 0 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    @media (min-width: 640px) {
+      .brand-title { font-size: 18px; }
+      .brand-sub { font-size: 12px; }
+    }
+    .progress-wrap { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .progress-meta { text-align: right; }
+    .progress-label { font-size: 10px; color: var(--text-muted); font-weight: 600; line-height: 1; }
+    .progress-val { font-size: 13px; font-weight: 800; color: var(--brand-700); margin-top: 3px; white-space: nowrap; }
+    .progress-track { width: 58px; height: 8px; background: var(--border); border-radius: 999px; overflow: hidden; }
+    @media (min-width: 640px) { .progress-track { width: 84px; } }
+    .progress-fill { height: 100%; width: 0%; background: var(--brand-600); transition: width 0.3s ease; }
+
+    /* Main Nav */
+    .nav-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+    .nav-tab-btn {
+      border: none; border-radius: 12px; padding: 9px 6px;
+      font-size: 11.5px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; gap: 5px;
+      background: var(--surface-2); color: #475569;
+      transition: all 0.18s ease;
+    }
+    @media (min-width: 640px) { .nav-tab-btn { font-size: 13.5px; padding: 10px 12px; } }
+    .nav-tab-btn:hover { background: #e2e8f0; }
+    .nav-tab-btn.active { background: var(--brand-600); color: #fff; box-shadow: var(--shadow-sm); }
+    .nav-tab-btn span.label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* Audio Toolbar */
+    .audio-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: nowrap; }
+    .audio-left { display: flex; align-items: center; gap: 6px; flex: 1; min-width: 0; }
+    .audio-label { font-size: 11.5px; font-weight: 600; color: var(--text-muted); white-space: nowrap; flex-shrink: 0; }
+    .audio-select {
+      flex: 1; min-width: 0; max-width: 260px;
+      font-size: 12px; font-weight: 600; color: #334155;
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 11px; padding: 6px 8px; outline: none;
+    }
+    .audio-select:focus { border-color: var(--brand-500); box-shadow: 0 0 0 2px var(--brand-100); }
+    .speed-btn, .test-audio-btn {
+      white-space: nowrap; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      border-radius: 11px; padding: 6px 10px;
+      font-size: 12px; font-weight: 700; transition: all 0.16s ease;
+    }
+    .speed-btn { background: var(--surface-2); color: #334155; border: 1px solid var(--border); }
+    .speed-btn.slow { background: var(--amber-50); color: var(--amber-700); border-color: var(--amber-200); }
+    .test-audio-btn { background: var(--sakura-50); color: var(--sakura-600); border: 1px solid var(--sakura-200); }
+    .test-audio-btn:hover { background: var(--sakura-100); }
+
+    /* Cards & Controls */
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-2xl); box-shadow: var(--shadow-sm); }
+    .script-switcher {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-xl);
+      padding: 6px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px;
+      max-width: 720px; margin: 0 auto; box-shadow: var(--shadow-sm);
+    }
+    @media (min-width: 640px) { .script-switcher { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .script-btn {
+      border: none; border-radius: 12px; padding: 9px 8px;
+      font-size: 12px; font-weight: 700; color: #475569; background: transparent;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: all 0.18s ease;
+    }
+    .script-btn:hover { background: var(--surface-2); }
+    .script-btn.active { background: var(--brand-600); color: #fff; box-shadow: var(--shadow-sm); }
+
+    .chip-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+    .chip-btn {
+      border: 1px solid var(--border); background: var(--surface); color: #475569;
+      border-radius: 999px; padding: 7px 13px; font-size: 12px; font-weight: 700; transition: all 0.15s ease;
+    }
+    .chip-btn:hover { background: var(--surface-2); }
+    .chip-btn.active { background: var(--brand-600); color: #fff; border-color: var(--brand-600); box-shadow: var(--shadow-sm); }
+
+    /* Instruction Banners */
+    .guide-banner { border-radius: var(--radius-xl); border: 1px solid; padding: 12px 16px; margin-bottom: 10px; }
+    .guide-banner-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+    .guide-banner h2 { font-size: 13px; font-weight: 800; margin: 0; }
+    .guide-badge { font-size: 10.5px; font-weight: 700; padding: 2px 9px; border-radius: 999px; color: #fff; }
+    .guide-banner p { margin: 0; font-size: 12px; line-height: 1.5; opacity: 0.92; }
+    .theme-indigo { background: #eef2ff; border-color: #c7d2fe; color: #1e1b4b; }
+    .theme-indigo .guide-badge { background: #3730a3; }
+    .theme-amber { background: #fffbeb; border-color: #fde68a; color: #451a03; }
+    .theme-amber .guide-badge { background: #d97706; }
+    .theme-sakura { background: #fff1f2; border-color: #fecdd3; color: #4c0519; }
+    .theme-sakura .guide-badge { background: #e11d48; }
+    .theme-emerald { background: #ecfdf5; border-color: #a7f3d0; color: #064e3b; }
+    .theme-emerald .guide-badge { background: #059669; }
+    .theme-sky { background: #f0f9ff; border-color: #bae6fd; color: #0c4a6e; }
+    .theme-sky .guide-badge { background: #0284c7; }
+    .theme-violet { background: #f5f3ff; border-color: #ddd6fe; color: #2e1065; }
+    .theme-violet .guide-badge { background: #7c3aed; }
+
+    /* Character Grids */
+    .char-grid-kana { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+    @media (min-width: 640px) { .char-grid-kana { grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 10px; } }
+    .char-grid-yoon { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    @media (min-width: 640px) { .char-grid-yoon { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; } }
+    .char-grid-kanji { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    @media (min-width: 640px) { .char-grid-kanji { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; } }
+    @media (min-width: 900px) { .char-grid-kanji { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+
+    .char-cell {
+      position: relative; background: var(--surface); border: 2px solid var(--border);
+      border-radius: 16px; padding: 12px 6px; text-align: center;
+      box-shadow: var(--shadow-sm); transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .char-cell:hover { border-color: #818cf8; box-shadow: var(--shadow-md); }
+    .char-cell:active { transform: scale(0.95); }
+    .char-cell.mastered { border-color: #6ee7b7; background: #ecfdf566; }
+    .mastered-dot { position: absolute; top: 6px; right: 6px; width: 9px; height: 9px; border-radius: 999px; background: #10b981; }
+    .cell-char { font-size: 28px; font-weight: 700; line-height: 1.15; color: var(--text); }
+    .cell-char.yoon { font-size: 22px; }
+    .cell-char.kanji { font-size: 34px; }
+    .cell-romaji { font-size: 11.5px; font-weight: 700; color: var(--brand-600); margin-top: 4px; }
+    .cell-hv { font-size: 11px; font-weight: 800; color: var(--sakura-600); margin-top: 4px; }
+    .cell-meaning { font-size: 10.5px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* Flashcards 3D */
+    .fc-wrap { max-width: 540px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+    .perspective-1000 { perspective: 1000px; height: 330px; cursor: pointer; user-select: none; }
+    .fc-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+    .fc-inner.flipped { transform: rotateY(180deg); }
+    .fc-face {
+      position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      border-radius: 26px; padding: 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+      box-shadow: var(--shadow-md);
+    }
+    .fc-front { background: var(--surface); border: 2px solid var(--border); }
+    .fc-back { background: linear-gradient(135deg, #3730a3, #272469); color: #fff; transform: rotateY(180deg); }
+    .fc-char { font-size: 96px; font-weight: 700; line-height: 1.05; color: var(--text); }
+    .fc-example-box {
+      margin-top: 12px; width: 100%; max-width: 300px;
+      background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 16px; padding: 10px 14px;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      border: none; border-radius: 14px; padding: 12px 18px;
+      background: var(--brand-600); color: #fff; font-size: 14px; font-weight: 700;
+      box-shadow: 0 6px 16px rgba(55, 48, 163, 0.22); transition: background 0.16s ease, transform 0.12s ease;
+    }
+    .btn-primary:hover { background: var(--brand-700); }
+    .btn-primary:active { transform: scale(0.98); }
+    .btn-secondary {
+      border: 1px solid var(--border); border-radius: 14px; padding: 12px 18px;
+      background: var(--surface); color: #334155; font-size: 14px; font-weight: 700; transition: background 0.16s ease;
+    }
+    .btn-secondary:hover { background: var(--surface-2); }
+    .btn-emerald {
+      border: 2px solid #10b981; border-radius: 14px; padding: 11px 16px;
+      background: var(--emerald-50); color: var(--emerald-700); font-size: 14px; font-weight: 700; width: 100%; transition: all 0.15s ease;
+    }
+    .btn-emerald.done { background: var(--emerald-600); color: #fff; }
+
+    /* Quiz */
+    .quiz-box { max-width: 680px; margin: 0 auto; }
+    .quiz-card { padding: 22px; display: flex; flex-direction: column; gap: 18px; }
+    .form-select {
+      width: 100%; padding: 10px 12px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--text);
+      font-size: 13.5px; font-weight: 600; outline: none;
+    }
+    .choice-btn {
+      border: 2px solid var(--border); background: var(--surface); color: #334155;
+      border-radius: 12px; padding: 10px 8px; font-size: 12.5px; font-weight: 700; transition: all 0.15s ease;
+    }
+    .choice-btn:hover { border-color: #a5b4fc; }
+    .choice-btn.active { border-color: var(--brand-600); background: var(--brand-50); color: var(--brand-800); }
+    .quiz-opt {
+      border: 2px solid var(--border); background: #f8fafc; color: var(--text);
+      border-radius: 16px; padding: 16px 10px; font-weight: 700; transition: all 0.15s ease;
+    }
+    .quiz-opt:hover:not(:disabled) { border-color: #818cf8; background: #fff; }
+    .quiz-opt.correct { border-color: #10b981; background: var(--emerald-50); color: #065f46; }
+    .quiz-opt.wrong { border-color: var(--sakura-500); background: var(--sakura-50); color: #9f1239; }
+    .quiz-grid-4 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .quiz-grid-6 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    @media (min-width: 640px) { .quiz-grid-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+    .timer-row { background: var(--bg); border: 1px solid var(--border); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .preset-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    @media (min-width: 640px) { .preset-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+    input[type="range"] { width: 100%; accent-color: var(--brand-600); cursor: pointer; }
+
+    /* Toggle Switch */
+    .switch { position: relative; display: inline-block; width: 46px; height: 26px; flex-shrink: 0; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider-round {
+      position: absolute; cursor: pointer; inset: 0; background: #cbd5e1;
+      border-radius: 999px; transition: background 0.2s;
+    }
+    .slider-round::before {
+      content: ""; position: absolute; height: 20px; width: 20px; left: 3px; bottom: 3px;
+      background: #fff; border-radius: 50%; transition: transform 0.2s;
+    }
+    .switch input:checked + .slider-round { background: var(--brand-600); }
+    .switch input:checked + .slider-round::before { transform: translateX(20px); }
+
+    /* Badges & Status */
+    .pill {
+      display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700;
+      padding: 3px 9px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-2); color: #334155;
+      white-space: nowrap;
+    }
+    .pill-brand { background: var(--brand-50); border-color: var(--brand-200); color: var(--brand-700); }
+    .pill-emerald { background: var(--emerald-50); border-color: var(--emerald-200); color: var(--emerald-700); }
+    .pill-rose { background: var(--sakura-50); border-color: var(--sakura-200); color: var(--sakura-600); }
+    .pill-amber { background: var(--amber-50); border-color: var(--amber-200); color: var(--amber-700); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 60;
+      background: rgba(15, 23, 42, 0.56); backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: center; padding: 12px;
+    }
+    .modal-panel {
+      background: var(--surface); border-radius: 26px; width: 100%; max-width: 720px;
+      max-height: 92vh; overflow-y: auto; box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+    }
+    .modal-header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(255,255,255,0.95); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border); padding: 14px 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .modal-body { padding: 18px; display: grid; grid-template-columns: 1fr; gap: 18px; }
+    @media (min-width: 640px) { .modal-body { grid-template-columns: 1fr 1fr; } }
+    .canvas-box {
+      position: relative; width: 100%; aspect-ratio: 1 / 1;
+      background: #fff; border: 2px dashed #cbd5e1; border-radius: 18px; overflow: hidden;
+    }
+    #draw-canvas { position: relative; z-index: 10; width: 100%; height: 100%; touch-action: none; cursor: crosshair; display: block; }
+    .guide-cross-h, .guide-cross-v { position: absolute; pointer-events: none; background: #e2e8f0; }
+    .guide-cross-h { left: 0; right: 0; top: 50%; height: 1px; }
+    .guide-cross-v { top: 0; bottom: 0; left: 50%; width: 1px; }
+    #canvas-guide-char {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      font-size: 165px; font-weight: 700; color: rgba(203, 213, 225, 0.72);
+      pointer-events: none; user-select: none; line-height: 1;
+    }
+    #stroke-overlay-svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 5; pointer-events: none; }
+    #hand-guide-cursor {
+      position: absolute; z-index: 14; pointer-events: none; user-select: none;
+      width: 0; height: 0;
+      left: 0; top: 0;
+      transition: opacity 0.16s ease;
+    }
+    #hand-guide-cursor::before {
+      content: ""; position: absolute; left: 0; top: 0;
+      width: 11px; height: 11px; border-radius: 999px;
+      background: rgba(225, 29, 72, 0.92);
+      box-shadow: 0 0 0 6px rgba(225, 29, 72, 0.24);
+      transform: translate(-50%, -50%);
+    }
+    #hand-guide-cursor::after {
+      content: "✍️";
+      position: absolute; left: 0; top: 0;
+      font-size: 28px; line-height: 1;
+      transform: translate(-14%, -86%);
+      transform-origin: 14% 86%;
+      filter: drop-shadow(0 4px 8px rgba(15, 23, 42, 0.28));
+    }
+    .stroke-step-item {
+      cursor: pointer; padding: 5px 8px; border-radius: 10px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .stroke-step-item:hover { background: var(--brand-50); color: var(--brand-800); }
+    .stroke-step-item.active {
+      background: var(--sakura-50); color: var(--sakura-600); font-weight: 700;
+      box-shadow: inset 0 0 0 1px var(--sakura-200);
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 90;
+      display: flex; flex-direction: row; align-items: center; gap: 10px;
+      background: rgba(15, 23, 42, 0.96); color: #fff;
+      padding: 11px 16px; border-radius: 16px; border: 1px solid #334155;
+      box-shadow: var(--shadow-lg); font-size: 12.5px; font-weight: 600;
+      min-width: 240px; max-width: calc(100vw - 28px);
+    }
+
+    /* Knowledge Grids */
+    .k-sub-bar {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      padding: 6px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px;
+      max-width: 820px; margin: 0 auto 16px; box-shadow: var(--shadow-sm);
+    }
+    @media (min-width: 720px) { .k-sub-bar { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+    .k-grid-rad { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    @media (min-width: 640px) { .k-grid-rad { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    @media (min-width: 900px) { .k-grid-rad { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+    .k-grid-2 { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 760px) { .k-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    /* Animations */
+    @keyframes audioPulse {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.45); }
+      70% { transform: scale(1.04); box-shadow: 0 0 0 8px rgba(225, 29, 72, 0); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(225, 29, 72, 0); }
+    }
+    .is-speaking { animation: audioPulse 0.9s infinite; }
+    .fade-in { animation: fadeIn 0.22s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+    footer {
+      border-top: 1px solid var(--border); background: var(--surface);
+      padding: 16px 12px; text-align: center; font-size: 12px; color: var(--text-muted); margin-top: 28px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOAST -->
+  <div id="toast" class="hidden" role="status" aria-live="polite">
+    <span id="toast-icon" style="font-size:16px;flex-shrink:0;">🌸</span>
+    <span id="toast-text" style="flex:1;line-height:1.35;"></span>
+    <span id="toast-action-slot" style="flex-shrink:0;"></span>
+  </div>
+
+  <!-- 3-ROW HEADER -->
+  <header>
+    <div class="container header-inner">
+      <!-- Row 1: Brand + Progress -->
+      <div class="header-row-1">
+        <div class="brand-group">
+          <div id="header-logo-char" class="logo-box font-jp">あ</div>
+          <div style="min-width:0;">
+            <h1 class="brand-title">Hiragana Master</h1>
+            <p class="brand-sub">Hiragana (104) • Katakana (104) • Kanji N5 (50) • Kanji N4 (40)</p>
+          </div>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <div id="progress-script-label" class="progress-label">Tiến độ Hiragana</div>
+            <div class="progress-val"><span id="mastered-count">0</span> / <span id="mastered-total">104</span> <span style="color:var(--sakura-500);">✿</span></div>
+          </div>
+          <div class="progress-track"><div id="mastered-progress-bar" class="progress-fill"></div></div>
+        </div>
+      </div>
+
+      <!-- Row 2: Main Tabs -->
+      <nav class="nav-grid" aria-label="Điều hướng chính">
+        <button data-tab="chart" type="button" class="nav-tab-btn active"><span>📖</span><span class="label">Bảng chữ</span></button>
+        <button data-tab="flashcard" type="button" class="nav-tab-btn"><span>🗂️</span><span class="label">Flashcard 3D</span></button>
+        <button data-tab="quiz" type="button" class="nav-tab-btn"><span>🎯</span><span class="label">Luyện tập</span></button>
+        <button data-tab="knowledge" type="button" class="nav-tab-btn"><span>📚</span><span class="label">Kiến thức</span></button>
+      </nav>
+
+      <!-- Row 3: Audio Toolbar -->
+      <div class="audio-bar">
+        <div class="audio-left">
+          <label for="audio-source-select" class="audio-label">Âm thanh:</label>
+          <select id="audio-source-select" class="audio-select">
+            <option value="auto" selected>Tự động (Khuyên dùng)</option>
+            <option value="google">Google TTS</option>
+            <option value="speech">Web Speech API</option>
+          </select>
+        </div>
+        <button id="audio-speed-btn" type="button" class="speed-btn" title="Chuyển tốc độ đọc 1.0x / 0.75x">
+          <span id="audio-speed-label">1.0x</span>
+        </button>
+        <button id="test-audio-btn" type="button" class="test-audio-btn">
+          <span>🔊</span><span id="test-audio-label" class="font-jp">Test あ</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: BẢNG CHỮ -->
+    <section id="tab-chart" class="fade-in">
+      <div class="script-switcher" style="margin-bottom:14px;">
+        <button data-script="hiragana" type="button" class="script-btn active">あ Hiragana (104)</button>
+        <button data-script="katakana" type="button" class="script-btn">ア Katakana (104)</button>
+        <button data-script="kanji_n5" type="button" class="script-btn">漢 Kanji N5 (50)</button>
+        <button data-script="kanji_n4" type="button" class="script-btn">語 Kanji N4 (40)</button>
+      </div>
+      <div id="chart-filter-bar" class="chip-bar" style="margin-bottom:10px;"></div>
+      <p style="text-align:center;font-size:12px;color:var(--text-muted);margin:0 0 16px;">
+        <span style="display:inline-block;width:9px;height:9px;border-radius:999px;background:#10b981;margin-right:4px;vertical-align:middle;"></span>Đã thuộc
+        • Nhấn vào từng chữ để nghe phát âm, xem chỉ dẫn &amp; tập viết Canvas
+      </p>
+      <div id="chart-container" style="display:flex;flex-direction:column;gap:22px;"></div>
+    </section>
+
+    <!-- TAB 2: FLASHCARD 3D -->
+    <section id="tab-flashcard" class="hidden fade-in">
+      <div class="fc-wrap">
+        <div class="script-switcher" style="max-width:100%;">
+          <button data-script="hiragana" type="button" class="script-btn active">Hiragana</button>
+          <button data-script="katakana" type="button" class="script-btn">Katakana</button>
+          <button data-script="kanji_n5" type="button" class="script-btn">Kanji N5</button>
+          <button data-script="kanji_n4" type="button" class="script-btn">Kanji N4</button>
+        </div>
+
+        <div class="card" style="padding:14px;display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <select id="fc-group-select" class="form-select" style="flex:1;min-width:160px;"></select>
+            <button id="fc-shuffle-btn" type="button" class="btn-secondary" style="padding:9px 14px;font-size:12.5px;white-space:nowrap;">🔀 Trộn thẻ</button>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--border);padding-top:10px;">
+            <label style="display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;cursor:pointer;">
+              <input id="fc-unmastered-only" type="checkbox" style="width:16px;height:16px;accent-color:var(--brand-600);" />
+              <span>Chỉ ôn chữ chưa thuộc</span>
+            </label>
+            <span id="fc-counter" class="pill pill-brand">1 / 104</span>
+          </div>
+        </div>
+
+        <div id="fc-card-wrap" class="perspective-1000">
+          <div id="fc-card-inner" class="fc-inner">
+            <div class="fc-face fc-front">
+              <span id="fc-group-badge" class="pill pill-brand" style="position:absolute;top:16px;left:16px;">Cơ bản</span>
+              <span id="fc-mastered-badge" class="pill pill-emerald hidden" style="position:absolute;top:16px;right:16px;">✓ Đã thuộc</span>
+              <div id="fc-front-char" class="fc-char font-jp">あ</div>
+              <p style="font-size:12px;color:#94a3b8;margin-top:14px;">Chạm để lật xem cách đọc &amp; ví dụ</p>
+            </div>
+            <div class="fc-face fc-back">
+              <div id="fc-back-primary" style="font-size:32px;font-weight:800;">a</div>
+              <div id="fc-back-sub" style="font-size:13.5px;color:#c7d2fe;font-weight:600;margin-top:4px;"></div>
+              <div id="fc-back-extra" class="hidden" style="margin-top:6px;font-size:11.5px;background:rgba(255,255,255,0.14);padding:3px 10px;border-radius:999px;"></div>
+              <div class="fc-example-box">
+                <div id="fc-back-word" class="font-jp" style="font-size:19px;font-weight:700;">あめ</div>
+                <div id="fc-back-reading" style="font-size:11.5px;color:#e0e7ff;">ame</div>
+                <div id="fc-back-meaning" style="font-size:13.5px;font-weight:600;margin-top:2px;">Mưa</div>
+              </div>
+              <div style="display:flex;gap:8px;margin-top:14px;">
+                <button id="fc-speak-btn" type="button" style="border:none;border-radius:12px;padding:9px 14px;background:#fff;color:var(--brand-700);font-size:12.5px;font-weight:700;white-space:nowrap;">🔊 Nghe phát âm</button>
+                <button id="fc-speak-slow-btn" type="button" style="border:1px solid rgba(255,255,255,0.35);border-radius:12px;padding:9px 12px;background:rgba(255,255,255,0.18);color:#fff;font-size:12.5px;font-weight:700;white-space:nowrap;">🐢 Chậm</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="fc-empty" class="card hidden" style="padding:36px;text-align:center;">
+          <div style="font-size:40px;">🎉</div>
+          <h3 style="margin:8px 0 4px;">Xuất sắc!</h3>
+          <p style="font-size:13.5px;color:var(--text-muted);margin:0;">Bạn đã thuộc hết tất cả chữ trong nhóm này!</p>
+        </div>
+
+        <div id="fc-controls" style="display:flex;flex-direction:column;gap:10px;">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <button id="fc-prev-btn" type="button" class="btn-secondary">← Thẻ trước</button>
+            <button id="fc-next-btn" type="button" class="btn-primary">Thẻ tiếp →</button>
+          </div>
+          <button id="fc-toggle-mastered-btn" type="button" class="btn-emerald">✓ Đánh dấu đã thuộc</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: LUYỆN TẬP (QUIZ) -->
+    <section id="tab-quiz" class="hidden fade-in">
+      <div class="quiz-box">
+        <!-- Setup -->
+        <div id="quiz-setup" class="card quiz-card">
+          <div style="text-align:center;">
+            <h2 style="margin:0;font-size:21px;font-weight:800;">Luyện tập phản xạ tiếng Nhật</h2>
+            <p style="margin:4px 0 0;font-size:12.5px;color:var(--text-muted);">Cô lập tuyệt đối nhóm chữ • Tùy chỉnh thời gian • Tự động chuyển câu</p>
+          </div>
+
+          <div>
+            <label style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">1. Hệ chữ luyện tập</label>
+            <div class="script-switcher" style="max-width:100%;background:var(--surface-2);">
+              <button data-script="hiragana" type="button" class="script-btn active">Hiragana (104)</button>
+              <button data-script="katakana" type="button" class="script-btn">Katakana (104)</button>
+              <button data-script="kanji_n5" type="button" class="script-btn">Kanji N5 (50)</button>
+              <button data-script="kanji_n4" type="button" class="script-btn">Kanji N4 (40)</button>
+            </div>
+          </div>
+
+          <div>
+            <label style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">2. Chế độ câu hỏi</label>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;">
+              <button type="button" data-qmode="audio-to-char" class="choice-btn qmode-btn active">🔊 Nghe chọn chữ</button>
+              <button type="button" data-qmode="char-to-meaning" class="choice-btn qmode-btn">Chọn cách đọc/nghĩa</button>
+              <button type="button" data-qmode="meaning-to-char" class="choice-btn qmode-btn">Romaji/Nghĩa → Chữ</button>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;">
+            <div>
+              <label for="quiz-group" style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">3. Nhóm chữ (cô lập hoàn toàn)</label>
+              <select id="quiz-group" class="form-select"></select>
+            </div>
+            <div>
+              <label for="quiz-count" style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">4. Số lượng câu</label>
+              <select id="quiz-count" class="form-select">
+                <option value="5">5 câu</option>
+                <option value="10" selected>10 câu</option>
+                <option value="15">15 câu</option>
+                <option value="20">20 câu</option>
+                <option value="all">Tất cả trong nhóm</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">5. Độ khó (giữ nguyên hệ chữ, nhóm chữ &amp; thời gian)</label>
+            <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;">
+              <button type="button" data-qdiff="easy" class="choice-btn qdiff-btn">Dễ</button>
+              <button type="button" data-qdiff="medium" class="choice-btn qdiff-btn active">Trung bình</button>
+              <button type="button" data-qdiff="hard" class="choice-btn qdiff-btn">Khó</button>
+            </div>
+            <p id="quiz-diff-desc" style="font-size:11.5px;color:var(--text-muted);margin:6px 0 0;">4 đáp án • Không giới hạn nghe lại</p>
+          </div>
+
+          <div class="timer-row">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <label for="quiz-timer-slider" style="font-size:12px;font-weight:700;">6. Thời gian mỗi câu (giây)</label>
+              <span id="quiz-timer-display" class="pill pill-brand">10 giây</span>
+            </div>
+            <div class="preset-grid">
+              <button type="button" data-qtime="0" class="choice-btn qtime-btn" style="padding:7px 4px;">Tắt</button>
+              <button type="button" data-qtime="5" class="choice-btn qtime-btn" style="padding:7px 4px;">5s</button>
+              <button type="button" data-qtime="10" class="choice-btn qtime-btn active" style="padding:7px 4px;">10s</button>
+              <button type="button" data-qtime="15" class="choice-btn qtime-btn" style="padding:7px 4px;">15s</button>
+              <button type="button" data-qtime="20" class="choice-btn qtime-btn" style="padding:7px 4px;">20s</button>
+              <button type="button" data-qtime="30" class="choice-btn qtime-btn" style="padding:7px 4px;">30s</button>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted);margin-bottom:4px;">
+                <span>Tùy chỉnh: 3s</span><span>60s</span>
+              </div>
+              <input id="quiz-timer-slider" type="range" min="3" max="60" step="1" value="10" />
+            </div>
+          </div>
+
+          <div class="timer-row" style="flex-direction:row;align-items:center;justify-content:space-between;">
+            <div>
+              <div style="font-size:12.5px;font-weight:700;">7. Tự động chuyển câu</div>
+              <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">Đúng sau 1s • Hết giờ sau 1.5s • Sai tạm dừng để xem lại</div>
+            </div>
+            <label class="switch">
+              <input id="quiz-auto-advance-toggle" type="checkbox" checked />
+              <span class="slider-round"></span>
+            </label>
+          </div>
+
+          <button id="quiz-start-btn" type="button" class="btn-primary" style="width:100%;padding:14px;font-size:15px;">Bắt đầu luyện tập</button>
+        </div>
+
+        <!-- Playing -->
+        <div id="quiz-playing" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
+          <div class="card" style="padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span id="quiz-progress-text" style="font-size:12.5px;font-weight:800;">Câu 1 / 10</span>
+              <span id="quiz-group-badge" class="pill pill-emerald">Hệ chữ &amp; Nhóm đang luyện</span>
+              <span id="quiz-diff-badge" class="pill pill-brand">Trung bình</span>
+              <button id="quiz-auto-pill" type="button" class="pill pill-brand" style="cursor:pointer;">Tự động: BẬT</button>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span id="quiz-timer-badge" class="pill pill-brand">⏱️ <span id="quiz-timer-text">10s</span></span>
+              <span style="font-size:12.5px;font-weight:800;color:var(--brand-700);">Điểm: <span id="quiz-score">0</span></span>
+              <button id="quiz-exit-btn" type="button" class="pill" style="cursor:pointer;">✕ Thoát</button>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:5px;">
+            <div class="progress-track" style="width:100%;height:6px;"><div id="quiz-progress-bar" class="progress-fill"></div></div>
+            <div id="quiz-timer-track" class="progress-track" style="width:100%;height:9px;"><div id="quiz-timer-bar" class="progress-fill" style="transition:width 0.1s linear;"></div></div>
+          </div>
+
+          <div class="card quiz-card" style="text-align:center;">
+            <p id="quiz-prompt-label" style="margin:0;font-size:13px;font-weight:700;color:var(--text-muted);">Nghe âm thanh và chọn chữ</p>
+            <div id="quiz-question-display" style="min-height:110px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;"></div>
+            <p id="quiz-replay-hint" class="hidden" style="margin:0;font-size:12px;color:var(--text-muted);font-weight:600;"></p>
+            <div id="quiz-status-banner" class="hidden" style="padding:10px 14px;border-radius:12px;font-size:13px;font-weight:700;border:1px solid;"></div>
+            <div id="quiz-options" class="quiz-grid-4"></div>
+            <div id="quiz-next-wrap" class="hidden">
+              <button id="quiz-next-btn" type="button" class="btn-primary">Câu tiếp theo →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Summary -->
+        <div id="quiz-summary" class="card quiz-card hidden" style="text-align:center;">
+          <div id="quiz-result-emoji" style="font-size:48px;">🎉</div>
+          <h2 style="margin:0;font-size:22px;font-weight:800;">Hoàn thành bài luyện tập!</h2>
+          <p id="quiz-result-msg" style="margin:0;font-size:13.5px;color:var(--text-muted);">Bạn đã làm rất tốt!</p>
+          <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;">
+            <div style="background:var(--brand-50);border:1px solid var(--brand-200);border-radius:16px;padding:12px;">
+              <div style="font-size:11px;font-weight:700;color:var(--brand-600);">Điểm số</div>
+              <div id="sum-score" style="font-size:22px;font-weight:800;color:var(--brand-800);">0/10</div>
+            </div>
+            <div style="background:var(--emerald-50);border:1px solid var(--emerald-200);border-radius:16px;padding:12px;">
+              <div style="font-size:11px;font-weight:700;color:var(--emerald-600);">Chính xác</div>
+              <div id="sum-percent" style="font-size:22px;font-weight:800;color:var(--emerald-700);">0%</div>
+            </div>
+            <div style="background:var(--sakura-50);border:1px solid var(--sakura-200);border-radius:16px;padding:12px;">
+              <div style="font-size:11px;font-weight:700;color:var(--sakura-600);">Sai / Hết giờ</div>
+              <div id="sum-wrong-count" style="font-size:22px;font-weight:800;color:var(--sakura-600);">0</div>
+            </div>
+          </div>
+          <div id="quiz-wrong-section" class="hidden" style="text-align:left;">
+            <div style="font-size:12.5px;font-weight:700;margin-bottom:8px;">Các chữ cần ôn lại (chạm để nghe):</div>
+            <div id="quiz-wrong-list" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <button id="quiz-restart-btn" type="button" class="btn-primary">🔄 Luyện lại</button>
+            <button id="quiz-setup-btn" type="button" class="btn-secondary">⚙️ Cài đặt khác</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: KIẾN THỨC -->
+    <section id="tab-knowledge" class="hidden fade-in">
+      <div style="text-align:center;margin-bottom:14px;">
+        <h2 style="margin:0;font-size:21px;font-weight:800;">Trung tâm Kiến thức &amp; Chữ Hán N5→N4</h2>
+        <p style="margin:4px 0 0;font-size:12.5px;color:var(--text-muted);">Bộ thủ, Lục thư, Quy tắc phát âm, Ngữ pháp tách riêng N5/N4 &amp; Giao tiếp thực tế có âm thanh</p>
+      </div>
+      <div class="k-sub-bar">
+        <button data-ksub="radicals" type="button" class="script-btn ksub-btn active">🧩 Bộ thủ &amp; Lục thư</button>
+        <button data-ksub="pronounce" type="button" class="script-btn ksub-btn">🔊 Quy tắc phát âm</button>
+        <button data-ksub="grammar_n5" type="button" class="script-btn ksub-btn">📘 Ngữ pháp N5</button>
+        <button data-ksub="grammar_n4" type="button" class="script-btn ksub-btn">📙 Ngữ pháp N4</button>
+        <button data-ksub="phrases" type="button" class="script-btn ksub-btn">💬 Giao tiếp thực tế</button>
+      </div>
+      <div id="knowledge-content" style="display:flex;flex-direction:column;gap:16px;"></div>
+    </section>
+  </main>
+
+  <!-- WRITING PRACTICE MODAL -->
+  <div id="char-modal" class="modal-backdrop hidden">
+    <div class="modal-panel fade-in">
+      <div class="modal-header">
+        <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+          <span id="modal-group-badge" class="pill pill-brand">Cơ bản</span>
+          <span id="modal-romaji-title" style="font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">a</span>
+        </div>
+        <button id="modal-close-btn" type="button" class="pill" style="width:32px;height:32px;justify-content:center;font-size:14px;cursor:pointer;" aria-label="Đóng">✕</button>
+      </div>
+      <div class="modal-body">
+        <!-- Left Info -->
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div style="background:var(--bg);border:1px solid var(--border);border-radius:18px;padding:18px;text-align:center;">
+            <div id="modal-char" class="font-jp" style="font-size:80px;font-weight:700;line-height:1;">あ</div>
+            <div id="modal-romaji" style="font-size:20px;font-weight:800;color:var(--brand-700);margin-top:8px;">a</div>
+            <div id="modal-kanji-info" class="hidden" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border);font-size:12px;display:flex;flex-direction:column;gap:4px;">
+              <div id="modal-kanji-hv" style="font-weight:800;color:var(--sakura-600);font-size:13.5px;"></div>
+              <div id="modal-kanji-radical" style="font-weight:700;color:var(--brand-700);"></div>
+              <div id="modal-kanji-readings" style="color:var(--text-muted);"></div>
+            </div>
+            <div style="display:flex;justify-content:center;gap:8px;margin-top:14px;">
+              <button id="modal-play-btn" type="button" class="btn-primary" style="padding:9px 14px;font-size:12.5px;">🔊 Nghe (1.0x)</button>
+              <button id="modal-play-slow-btn" type="button" class="btn-secondary" style="padding:9px 14px;font-size:12.5px;">🐢 Chậm</button>
+            </div>
+          </div>
+
+          <div style="background:var(--brand-50);border:1px solid var(--brand-200);border-radius:18px;padding:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;">
+            <div>
+              <div style="font-size:10.5px;font-weight:800;color:var(--brand-600);text-transform:uppercase;">Từ vựng ví dụ</div>
+              <div id="modal-ex-word" class="font-jp" style="font-size:19px;font-weight:700;margin-top:2px;">あめ</div>
+              <div id="modal-ex-reading" style="font-size:11.5px;color:var(--text-muted);">ame</div>
+              <div id="modal-ex-meaning" style="font-size:13px;font-weight:700;color:var(--brand-800);margin-top:2px;">Mưa</div>
+            </div>
+            <button id="modal-play-ex-btn" type="button" class="btn-secondary" style="width:40px;height:40px;padding:0;border-radius:999px;flex-shrink:0;" aria-label="Nghe ví dụ">🔊</button>
+          </div>
+
+          <button id="modal-mastered-btn" type="button" class="btn-emerald">✓ Đánh dấu đã thuộc</button>
+        </div>
+
+        <!-- Right Canvas -->
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span style="font-size:12.5px;font-weight:800;">✍️ Tập viết Canvas</span>
+              <span id="stroke-step-pill" class="pill pill-brand">Nét 0/0</span>
+            </div>
+            <div style="display:flex;gap:5px;flex-wrap:wrap;">
+              <button id="play-stroke-anim-btn" type="button" class="pill pill-rose" style="cursor:pointer;">▶ Chạy nét mẫu</button>
+              <button id="stroke-speed-btn" type="button" class="pill pill-brand" style="cursor:pointer;" title="Chỉnh tốc độ chạy nét mẫu (0.5x / 1.0x / 1.5x)">1.0x</button>
+              <button id="toggle-stroke-btn" type="button" class="pill pill-brand" style="cursor:pointer;">Ẩn nét</button>
+              <button id="toggle-guide-btn" type="button" class="pill" style="cursor:pointer;">Ẩn chữ mờ</button>
+              <button id="canvas-undo-btn" type="button" class="pill pill-amber" style="cursor:pointer;">↩ Hoàn tác</button>
+              <button id="canvas-clear-btn" type="button" class="pill pill-rose" style="cursor:pointer;">Xóa</button>
+            </div>
+          </div>
+
+          <div class="canvas-box">
+            <div class="guide-cross-h"></div>
+            <div class="guide-cross-v"></div>
+            <div id="canvas-guide-char" class="font-jp">あ</div>
+            <svg id="stroke-overlay-svg" viewBox="0 0 200 200"></svg>
+            <div id="hand-guide-cursor" class="hidden" aria-hidden="true"></div>
+            <canvas id="draw-canvas"></canvas>
+          </div>
+          <p style="margin:0;text-align:center;font-size:11px;color:#94a3b8;">Vẽ trực tiếp bằng ngón tay hoặc chuột theo bàn tay chỉ dẫn</p>
+
+          <div style="background:var(--bg);border:1px solid var(--border);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <span style="font-size:12px;font-weight:800;">📝 Chỉ dẫn từng nét (chạm để xem tay vẽ)</span>
+              <span id="modal-stroke-count" class="pill pill-brand">3 nét</span>
+            </div>
+            <ol id="modal-stroke-steps" style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px;font-size:12px;color:#475569;line-height:1.45;"></ol>
+            <div id="modal-pronounce-tip" style="border-top:1px solid var(--border);padding-top:8px;font-size:11.5px;color:var(--brand-700);font-weight:600;line-height:1.4;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    Hiragana Master • Học tiếng Nhật toàn diện: Hiragana (104) • Katakana (104) • Kanji N5 (50) • Kanji N4 (40) • Lưu tự động bằng localStorage
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. COMPLETE DATASETS: HIRAGANA (104), KATAKANA (104), KANJI N5 (50), N4 (40)
+    // =========================================================================
+    const HIRAGANA_DATA = [
+      // SEION (46)
+      { char: 'あ', romaji: 'a', group: 'seion', word: 'あめ', reading: 'ame', meaning: 'Mưa' },
+      { char: 'い', romaji: 'i', group: 'seion', word: 'いぬ', reading: 'inu', meaning: 'Con chó' },
+      { char: 'う', romaji: 'u', group: 'seion', word: 'うみ', reading: 'umi', meaning: 'Biển' },
+      { char: 'え', romaji: 'e', group: 'seion', word: 'えき', reading: 'eki', meaning: 'Nhà ga' },
+      { char: 'お', romaji: 'o', group: 'seion', word: 'おちゃ', reading: 'ocha', meaning: 'Trà' },
+      { char: 'か', romaji: 'ka', group: 'seion', word: 'かさ', reading: 'kasa', meaning: 'Cái ô' },
+      { char: 'き', romaji: 'ki', group: 'seion', word: 'き', reading: 'ki', meaning: 'Cái cây' },
+      { char: 'く', romaji: 'ku', group: 'seion', word: 'くつ', reading: 'kutsu', meaning: 'Đôi giày' },
+      { char: 'け', romaji: 'ke', group: 'seion', word: 'けさ', reading: 'kesa', meaning: 'Sáng nay' },
+      { char: 'こ', romaji: 'ko', group: 'seion', word: 'こども', reading: 'kodomo', meaning: 'Trẻ em' },
+      { char: 'さ', romaji: 'sa', group: 'seion', word: 'さくら', reading: 'sakura', meaning: 'Hoa anh đào' },
+      { char: 'し', romaji: 'shi', group: 'seion', word: 'しろ', reading: 'shiro', meaning: 'Màu trắng' },
+      { char: 'す', romaji: 'su', group: 'seion', word: 'すし', reading: 'sushi', meaning: 'Sushi' },
+      { char: 'せ', romaji: 'se', group: 'seion', word: 'せかい', reading: 'sekai', meaning: 'Thế giới' },
+      { char: 'そ', romaji: 'so', group: 'seion', word: 'そら', reading: 'sora', meaning: 'Bầu trời' },
+      { char: 'た', romaji: 'ta', group: 'seion', word: 'たまご', reading: 'tamago', meaning: 'Quả trứng' },
+      { char: 'ち', romaji: 'chi', group: 'seion', word: 'ちず', reading: 'chizu', meaning: 'Bản đồ' },
+      { char: 'つ', romaji: 'tsu', group: 'seion', word: 'つき', reading: 'tsuki', meaning: 'Mặt trăng' },
+      { char: 'て', romaji: 'te', group: 'seion', word: 'てがみ', reading: 'tegami', meaning: 'Bức thư' },
+      { char: 'と', romaji: 'to', group: 'seion', word: 'とけい', reading: 'tokei', meaning: 'Đồng hồ' },
+      { char: 'な', romaji: 'na', group: 'seion', word: 'なつ', reading: 'natsu', meaning: 'Mùa hè' },
+      { char: 'に', romaji: 'ni', group: 'seion', word: 'にほん', reading: 'nihon', meaning: 'Nhật Bản' },
+      { char: 'ぬ', romaji: 'nu', group: 'seion', word: 'ぬの', reading: 'nuno', meaning: 'Vải' },
+      { char: 'ね', romaji: 'ne', group: 'seion', word: 'ねこ', reading: 'neko', meaning: 'Con mèo' },
+      { char: 'の', romaji: 'no', group: 'seion', word: 'のり', reading: 'nori', meaning: 'Rong biển' },
+      { char: 'は', romaji: 'ha', group: 'seion', word: 'はな', reading: 'hana', meaning: 'Bông hoa' },
+      { char: 'ひ', romaji: 'hi', group: 'seion', word: 'ひと', reading: 'hito', meaning: 'Con người' },
+      { char: 'ふ', romaji: 'fu', group: 'seion', word: 'ふね', reading: 'fune', meaning: 'Con thuyền' },
+      { char: 'へ', romaji: 'he', group: 'seion', word: 'へや', reading: 'heya', meaning: 'Căn phòng' },
+      { char: 'ほ', romaji: 'ho', group: 'seion', word: 'ほし', reading: 'hoshi', meaning: 'Ngôi sao' },
+      { char: 'ま', romaji: 'ma', group: 'seion', word: 'まど', reading: 'mado', meaning: 'Cửa sổ' },
+      { char: 'み', romaji: 'mi', group: 'seion', word: 'みず', reading: 'mizu', meaning: 'Nước' },
+      { char: 'む', romaji: 'mu', group: 'seion', word: 'むし', reading: 'mushi', meaning: 'Côn trùng' },
+      { char: 'め', romaji: 'me', group: 'seion', word: 'め', reading: 'me', meaning: 'Đôi mắt' },
+      { char: 'も', romaji: 'mo', group: 'seion', word: 'もり', reading: 'mori', meaning: 'Khu rừng' },
+      { char: 'や', romaji: 'ya', group: 'seion', word: 'やま', reading: 'yama', meaning: 'Ngọn núi' },
+      { char: 'ゆ', romaji: 'yu', group: 'seion', word: 'ゆき', reading: 'yuki', meaning: 'Tuyết' },
+      { char: 'よ', romaji: 'yo', group: 'seion', word: 'よる', reading: 'yoru', meaning: 'Buổi tối' },
+      { char: 'ら', romaji: 'ra', group: 'seion', word: 'らいねん', reading: 'rainen', meaning: 'Năm sau' },
+      { char: 'り', romaji: 'ri', group: 'seion', word: 'りんご', reading: 'ringo', meaning: 'Quả táo' },
+      { char: 'る', romaji: 'ru', group: 'seion', word: 'るす', reading: 'rusu', meaning: 'Vắng nhà' },
+      { char: 'れ', romaji: 're', group: 'seion', word: 'れきし', reading: 'rekishi', meaning: 'Lịch sử' },
+      { char: 'ろ', romaji: 'ro', group: 'seion', word: 'ろく', reading: 'roku', meaning: 'Số 6' },
+      { char: 'わ', romaji: 'wa', group: 'seion', word: 'わたし', reading: 'watashi', meaning: 'Tôi' },
+      { char: 'を', romaji: 'wo', group: 'seion', word: 'ほんを', reading: 'hon o', meaning: 'Trợ từ tân ngữ' },
+      { char: 'ん', romaji: 'n', group: 'seion', word: 'ほん', reading: 'hon', meaning: 'Quyển sách' },
+      // DAKUON (20)
+      { char: 'が', romaji: 'ga', group: 'dakuon', word: 'がっこう', reading: 'gakkou', meaning: 'Trường học' },
+      { char: 'ぎ', romaji: 'gi', group: 'dakuon', word: 'ぎんこう', reading: 'ginkou', meaning: 'Ngân hàng' },
+      { char: 'ぐ', romaji: 'gu', group: 'dakuon', word: 'ぐあい', reading: 'guai', meaning: 'Tình trạng' },
+      { char: 'げ', romaji: 'ge', group: 'dakuon', word: 'げんき', reading: 'genki', meaning: 'Khỏe mạnh' },
+      { char: 'ご', romaji: 'go', group: 'dakuon', word: 'ごはん', reading: 'gohan', meaning: 'Cơm' },
+      { char: 'ざ', romaji: 'za', group: 'dakuon', word: 'ざっし', reading: 'zasshi', meaning: 'Tạp chí' },
+      { char: 'じ', romaji: 'ji', group: 'dakuon', word: 'じかん', reading: 'jikan', meaning: 'Thời gian' },
+      { char: 'ず', romaji: 'zu', group: 'dakuon', word: 'ずっと', reading: 'zutto', meaning: 'Suốt / Mãi' },
+      { char: 'ぜ', romaji: 'ze', group: 'dakuon', word: 'ぜろ', reading: 'zero', meaning: 'Số 0' },
+      { char: 'ぞ', romaji: 'zo', group: 'dakuon', word: 'ぞう', reading: 'zou', meaning: 'Con voi' },
+      { char: 'だ', romaji: 'da', group: 'dakuon', word: 'だいがく', reading: 'daigaku', meaning: 'Đại học' },
+      { char: 'ぢ', romaji: 'ji', group: 'dakuon', word: 'はなぢ', reading: 'hanaji', meaning: 'Chảy máu cam' },
+      { char: 'づ', romaji: 'zu', group: 'dakuon', word: 'つづく', reading: 'tsuzuku', meaning: 'Tiếp tục' },
+      { char: 'で', romaji: 'de', group: 'dakuon', word: 'でんしゃ', reading: 'densha', meaning: 'Tàu điện' },
+      { char: 'ど', romaji: 'do', group: 'dakuon', word: 'どあ', reading: 'doa', meaning: 'Cánh cửa' },
+      { char: 'ば', romaji: 'ba', group: 'dakuon', word: 'ばなな', reading: 'banana', meaning: 'Quả chuối' },
+      { char: 'び', romaji: 'bi', group: 'dakuon', word: 'びょういん', reading: 'byouin', meaning: 'Bệnh viện' },
+      { char: 'ぶ', romaji: 'bu', group: 'dakuon', word: 'ぶた', reading: 'buta', meaning: 'Con heo' },
+      { char: 'べ', romaji: 'be', group: 'dakuon', word: 'べんきょう', reading: 'benkyou', meaning: 'Học tập' },
+      { char: 'ぼ', romaji: 'bo', group: 'dakuon', word: 'ぼうし', reading: 'boushi', meaning: 'Cái mũ' },
+      // HANDAKUON (5)
+      { char: 'ぱ', romaji: 'pa', group: 'handakuon', word: 'ぱん', reading: 'pan', meaning: 'Bánh mì' },
+      { char: 'ぴ', romaji: 'pi', group: 'handakuon', word: 'ぴあの', reading: 'piano', meaning: 'Đàn piano' },
+      { char: 'ぷ', romaji: 'pu', group: 'handakuon', word: 'ぷーる', reading: 'puuru', meaning: 'Hồ bơi' },
+      { char: 'ぺ', romaji: 'pe', group: 'handakuon', word: 'ぺん', reading: 'pen', meaning: 'Cây bút' },
+      { char: 'ぽ', romaji: 'po', group: 'handakuon', word: 'ぽけっと', reading: 'poketto', meaning: 'Túi áo/quần' },
+      // YOON (33)
+      { char: 'きゃ', romaji: 'kya', group: 'yoon', word: 'きゃく', reading: 'kyaku', meaning: 'Khách hàng' },
+      { char: 'きゅ', romaji: 'kyu', group: 'yoon', word: 'きゅう', reading: 'kyuu', meaning: 'Số 9' },
+      { char: 'きょ', romaji: 'kyo', group: 'yoon', word: 'きょう', reading: 'kyou', meaning: 'Hôm nay' },
+      { char: 'ぎゃ', romaji: 'gya', group: 'yoon', word: 'ぎゃく', reading: 'gyaku', meaning: 'Ngược lại' },
+      { char: 'ぎゅ', romaji: 'gyu', group: 'yoon', word: 'ぎゅうにゅう', reading: 'gyuunyuu', meaning: 'Sữa bò' },
+      { char: 'ぎょ', romaji: 'gyo', group: 'yoon', word: 'ぎょうざ', reading: 'gyouza', meaning: 'Bánh xếp Gyoza' },
+      { char: 'しゃ', romaji: 'sha', group: 'yoon', word: 'しゃしん', reading: 'shashin', meaning: 'Bức ảnh' },
+      { char: 'しゅ', romaji: 'shu', group: 'yoon', word: 'しゅくだい', reading: 'shukudai', meaning: 'Bài tập' },
+      { char: 'しょ', romaji: 'sho', group: 'yoon', word: 'しょくどう', reading: 'shokudou', meaning: 'Nhà ăn' },
+      { char: 'じゃ', romaji: 'ja', group: 'yoon', word: 'じゃあ', reading: 'jaa', meaning: 'Vậy thì' },
+      { char: 'じゅ', romaji: 'ju', group: 'yoon', word: 'じゅぎょう', reading: 'jugyou', meaning: 'Giờ học' },
+      { char: 'じょ', romaji: 'jo', group: 'yoon', word: 'じょうず', reading: 'jouzu', meaning: 'Giỏi / Khéo' },
+      { char: 'ちゃ', romaji: 'cha', group: 'yoon', word: 'ちゃいろ', reading: 'chairo', meaning: 'Màu nâu' },
+      { char: 'ちゅ', romaji: 'chu', group: 'yoon', word: 'ちゅうごく', reading: 'chuugoku', meaning: 'Trung Quốc' },
+      { char: 'ちょ', romaji: 'cho', group: 'yoon', word: 'ちょっと', reading: 'chotto', meaning: 'Một chút' },
+      { char: 'にゃ', romaji: 'nya', group: 'yoon', word: 'にゃんこ', reading: 'nyanko', meaning: 'Mèo con' },
+      { char: 'にゅ', romaji: 'nyu', group: 'yoon', word: 'にゅうがく', reading: 'nyuugaku', meaning: 'Nhập học' },
+      { char: 'にょ', romaji: 'nyo', group: 'yoon', word: 'にょうぼう', reading: 'nyoubou', meaning: 'Vợ' },
+      { char: 'ひゃ', romaji: 'hya', group: 'yoon', word: 'ひゃく', reading: 'hyaku', meaning: '100' },
+      { char: 'ひゅ', romaji: 'hyu', group: 'yoon', word: 'ひゅーず', reading: 'hyuuzu', meaning: 'Cầu chì' },
+      { char: 'ひょ', romaji: 'hyo', group: 'yoon', word: 'ひょう', reading: 'hyou', meaning: 'Báo / Bảng' },
+      { char: 'びゃ', romaji: 'bya', group: 'yoon', word: 'さんびゃく', reading: 'sanbyaku', meaning: '300' },
+      { char: 'びゅ', romaji: 'byu', group: 'yoon', word: 'びゅー', reading: 'byuu', meaning: 'Góc nhìn' },
+      { char: 'びょ', romaji: 'byo', group: 'yoon', word: 'びょうき', reading: 'byouki', meaning: 'Bệnh tật' },
+      { char: 'ぴゃ', romaji: 'pya', group: 'yoon', word: 'ろっぴゃく', reading: 'roppyaku', meaning: '600' },
+      { char: 'ぴゅ', romaji: 'pyu', group: 'yoon', word: 'こんぴゅーた', reading: 'konpyuuta', meaning: 'Máy tính' },
+      { char: 'ぴょ', romaji: 'pyo', group: 'yoon', word: 'はっぴょう', reading: 'happyou', meaning: 'Thuyết trình' },
+      { char: 'みゃ', romaji: 'mya', group: 'yoon', word: 'みゃく', reading: 'myaku', meaning: 'Mạch đập' },
+      { char: 'みゅ', romaji: 'myu', group: 'yoon', word: 'みゅーじっく', reading: 'myuujikku', meaning: 'Âm nhạc' },
+      { char: 'みょ', romaji: 'myo', group: 'yoon', word: 'みょうじ', reading: 'myouji', meaning: 'Họ (tên)' },
+      { char: 'りゃ', romaji: 'rya', group: 'yoon', word: 'りゃくご', reading: 'ryakugo', meaning: 'Từ viết tắt' },
+      { char: 'りゅ', romaji: 'ryu', group: 'yoon', word: 'りゅうがく', reading: 'ryuugaku', meaning: 'Du học' },
+      { char: 'りょ', romaji: 'ryo', group: 'yoon', word: 'りょこう', reading: 'ryokou', meaning: 'Du lịch' },
+    ];
+
+    const KATAKANA_DATA = [
+      // SEION (46)
+      { char: 'ア', romaji: 'a', group: 'seion', word: 'アイス', reading: 'aisu', meaning: 'Kem' },
+      { char: 'イ', romaji: 'i', group: 'seion', word: 'インコ', reading: 'inko', meaning: 'Con vẹt' },
+      { char: 'ウ', romaji: 'u', group: 'seion', word: 'ウサギ', reading: 'usagi', meaning: 'Con thỏ' },
+      { char: 'エ', romaji: 'e', group: 'seion', word: 'エレベーター', reading: 'erebeetaa', meaning: 'Thang máy' },
+      { char: 'オ', romaji: 'o', group: 'seion', word: 'オレンジ', reading: 'orenji', meaning: 'Quả cam' },
+      { char: 'カ', romaji: 'ka', group: 'seion', word: 'カメラ', reading: 'kamera', meaning: 'Máy ảnh' },
+      { char: 'キ', romaji: 'ki', group: 'seion', word: 'キリン', reading: 'kirin', meaning: 'Hươu cao cổ' },
+      { char: 'ク', romaji: 'ku', group: 'seion', word: 'クラス', reading: 'kurasu', meaning: 'Lớp học' },
+      { char: 'ケ', romaji: 'ke', group: 'seion', word: 'ケーキ', reading: 'keeki', meaning: 'Bánh ngọt' },
+      { char: 'コ', romaji: 'ko', group: 'seion', word: 'コーヒー', reading: 'koohii', meaning: 'Cà phê' },
+      { char: 'サ', romaji: 'sa', group: 'seion', word: 'サラダ', reading: 'sarada', meaning: 'Salad' },
+      { char: 'シ', romaji: 'shi', group: 'seion', word: 'シャツ', reading: 'shatsu', meaning: 'Áo sơ mi' },
+      { char: 'ス', romaji: 'su', group: 'seion', word: 'スプーン', reading: 'supuun', meaning: 'Cái thìa' },
+      { char: 'セ', romaji: 'se', group: 'seion', word: 'セーター', reading: 'seetaa', meaning: 'Áo len' },
+      { char: 'ソ', romaji: 'so', group: 'seion', word: 'ソファ', reading: 'sofa', meaning: 'Ghế sofa' },
+      { char: 'タ', romaji: 'ta', group: 'seion', word: 'タクシー', reading: 'takushii', meaning: 'Taxi' },
+      { char: 'チ', romaji: 'chi', group: 'seion', word: 'チーズ', reading: 'chiizu', meaning: 'Phô mai' },
+      { char: 'ツ', romaji: 'tsu', group: 'seion', word: 'ツアー', reading: 'tsuaa', meaning: 'Tour du lịch' },
+      { char: 'テ', romaji: 'te', group: 'seion', word: 'テレビ', reading: 'terebi', meaning: 'Tivi' },
+      { char: 'ト', romaji: 'to', group: 'seion', word: 'トマト', reading: 'tomato', meaning: 'Cà chua' },
+      { char: 'ナ', romaji: 'na', group: 'seion', word: 'ナイフ', reading: 'naifu', meaning: 'Con dao' },
+      { char: 'ニ', romaji: 'ni', group: 'seion', word: 'ニュース', reading: 'nyuusu', meaning: 'Tin tức' },
+      { char: 'ヌ', romaji: 'nu', group: 'seion', word: 'ヌードル', reading: 'nuudoru', meaning: 'Mì sợi' },
+      { char: 'ネ', romaji: 'ne', group: 'seion', word: 'ネクタイ', reading: 'nekutai', meaning: 'Cà vạt' },
+      { char: 'ノ', romaji: 'no', group: 'seion', word: 'ノート', reading: 'nooto', meaning: 'Vở ghi chép' },
+      { char: 'ハ', romaji: 'ha', group: 'seion', word: 'ハンカチ', reading: 'hankachi', meaning: 'Khăn tay' },
+      { char: 'ヒ', romaji: 'hi', group: 'seion', word: 'ヒント', reading: 'hinto', meaning: 'Gợi ý' },
+      { char: 'フ', romaji: 'fu', group: 'seion', word: 'フォーク', reading: 'fooku', meaning: 'Cái nĩa' },
+      { char: 'ヘ', romaji: 'he', group: 'seion', word: 'ヘルメット', reading: 'herumetto', meaning: 'Mũ bảo hiểm' },
+      { char: 'ホ', romaji: 'ho', group: 'seion', word: 'ホテル', reading: 'hoteru', meaning: 'Khách sạn' },
+      { char: 'マ', romaji: 'ma', group: 'seion', word: 'マスク', reading: 'masuku', meaning: 'Khẩu trang' },
+      { char: 'ミ', romaji: 'mi', group: 'seion', word: 'ミルク', reading: 'miruku', meaning: 'Sữa' },
+      { char: 'ム', romaji: 'mu', group: 'seion', word: 'ムード', reading: 'muudo', meaning: 'Tâm trạng' },
+      { char: 'メ', romaji: 'me', group: 'seion', word: 'メニュー', reading: 'menyuu', meaning: 'Thực đơn' },
+      { char: 'モ', romaji: 'mo', group: 'seion', word: 'モニター', reading: 'monitaa', meaning: 'Màn hình' },
+      { char: 'ヤ', romaji: 'ya', group: 'seion', word: 'ヤシ', reading: 'yashi', meaning: 'Cây dừa' },
+      { char: 'ユ', romaji: 'yu', group: 'seion', word: 'ユニフォーム', reading: 'yunifoomu', meaning: 'Đồng phục' },
+      { char: 'ヨ', romaji: 'yo', group: 'seion', word: 'ヨーグルト', reading: 'yooguruto', meaning: 'Sữa chua' },
+      { char: 'ラ', romaji: 'ra', group: 'seion', word: 'ラーメン', reading: 'raamen', meaning: 'Mì Ramen' },
+      { char: 'リ', romaji: 'ri', group: 'seion', word: 'リボン', reading: 'ribon', meaning: 'Ruy băng' },
+      { char: 'ル', romaji: 'ru', group: 'seion', word: 'ルール', reading: 'ruuru', meaning: 'Quy tắc' },
+      { char: 'レ', romaji: 're', group: 'seion', word: 'レモン', reading: 'remon', meaning: 'Quả chanh' },
+      { char: 'ロ', romaji: 'ro', group: 'seion', word: 'ロボット', reading: 'robotto', meaning: 'Robot' },
+      { char: 'ワ', romaji: 'wa', group: 'seion', word: 'ワイン', reading: 'wain', meaning: 'Rượu vang' },
+      { char: 'ヲ', romaji: 'wo', group: 'seion', word: 'ヲ', reading: 'o', meaning: 'Âm o (hiếm dùng)' },
+      { char: 'ン', romaji: 'n', group: 'seion', word: 'パン', reading: 'pan', meaning: 'Bánh mì' },
+      // DAKUON (20)
+      { char: 'ガ', romaji: 'ga', group: 'dakuon', word: 'ガス', reading: 'gasu', meaning: 'Khí gas' },
+      { char: 'ギ', romaji: 'gi', group: 'dakuon', word: 'ギター', reading: 'gitaa', meaning: 'Đàn guitar' },
+      { char: 'グ', romaji: 'gu', group: 'dakuon', word: 'グラス', reading: 'gurasu', meaning: 'Cái ly' },
+      { char: 'ゲ', romaji: 'ge', group: 'dakuon', word: 'ゲーム', reading: 'geemu', meaning: 'Trò chơi' },
+      { char: 'ゴ', romaji: 'go', group: 'dakuon', word: 'ゴルフ', reading: 'gorufu', meaning: 'Golf' },
+      { char: 'ザ', romaji: 'za', group: 'dakuon', word: 'デザイン', reading: 'dezain', meaning: 'Thiết kế' },
+      { char: 'ジ', romaji: 'ji', group: 'dakuon', word: 'ジュース', reading: 'juusu', meaning: 'Nước ép' },
+      { char: 'ズ', romaji: 'zu', group: 'dakuon', word: 'ズボン', reading: 'zubon', meaning: 'Quần dài' },
+      { char: 'ゼ', romaji: 'ze', group: 'dakuon', word: 'ゼロ', reading: 'zero', meaning: 'Số 0' },
+      { char: 'ゾ', romaji: 'zo', group: 'dakuon', word: 'ゾーン', reading: 'zoon', meaning: 'Khu vực' },
+      { char: 'ダ', romaji: 'da', group: 'dakuon', word: 'ダンス', reading: 'dansu', meaning: 'Nhảy múa' },
+      { char: 'ヂ', romaji: 'ji', group: 'dakuon', word: 'ヂ', reading: 'ji', meaning: 'Âm ji' },
+      { char: 'ヅ', romaji: 'zu', group: 'dakuon', word: 'ヅ', reading: 'zu', meaning: 'Âm zu' },
+      { char: 'デ', romaji: 'de', group: 'dakuon', word: 'ドア', reading: 'doa', meaning: 'Cửa' },
+      { char: 'ド', romaji: 'do', group: 'dakuon', word: 'ドレス', reading: 'doresu', meaning: 'Váy đầm' },
+      { char: 'バ', romaji: 'ba', group: 'dakuon', word: 'バス', reading: 'basu', meaning: 'Xe buýt' },
+      { char: 'ビ', romaji: 'bi', group: 'dakuon', word: 'ビール', reading: 'biiru', meaning: 'Bia' },
+      { char: 'ブ', romaji: 'bu', group: 'dakuon', word: 'ブログ', reading: 'burogu', meaning: 'Blog' },
+      { char: 'ベ', romaji: 'be', group: 'dakuon', word: 'ベッド', reading: 'beddo', meaning: 'Giường' },
+      { char: 'ボ', romaji: 'bo', group: 'dakuon', word: 'ボール', reading: 'booru', meaning: 'Quả bóng' },
+      // HANDAKUON (5)
+      { char: 'パ', romaji: 'pa', group: 'handakuon', word: 'パン', reading: 'pan', meaning: 'Bánh mì' },
+      { char: 'ピ', romaji: 'pi', group: 'handakuon', word: 'ピアノ', reading: 'piano', meaning: 'Piano' },
+      { char: 'プ', romaji: 'pu', group: 'handakuon', word: 'プール', reading: 'puuru', meaning: 'Hồ bơi' },
+      { char: 'ペ', romaji: 'pe', group: 'handakuon', word: 'ペン', reading: 'pen', meaning: 'Cây bút' },
+      { char: 'ポ', romaji: 'po', group: 'handakuon', word: 'ポスト', reading: 'posuto', meaning: 'Hộp thư' },
+      // YOON (33)
+      { char: 'キャ', romaji: 'kya', group: 'yoon', word: 'キャンプ', reading: 'kyanpu', meaning: 'Cắm trại' },
+      { char: 'キュ', romaji: 'kyu', group: 'yoon', word: 'キュート', reading: 'kyuuto', meaning: 'Dễ thương' },
+      { char: 'キョ', romaji: 'kyo', group: 'yoon', word: 'キョリ', reading: 'kyori', meaning: 'Khoảng cách' },
+      { char: 'ギャ', romaji: 'gya', group: 'yoon', word: 'ギャグ', reading: 'gyagu', meaning: 'Câu đùa' },
+      { char: 'ギュ', romaji: 'gyu', group: 'yoon', word: 'フィギュア', reading: 'figyua', meaning: 'Mô hình' },
+      { char: 'ギョ', romaji: 'gyo', group: 'yoon', word: 'ギョーザ', reading: 'gyooza', meaning: 'Bánh Gyoza' },
+      { char: 'シャ', romaji: 'sha', group: 'yoon', word: 'シャツ', reading: 'shatsu', meaning: 'Áo sơ mi' },
+      { char: 'シュ', romaji: 'shu', group: 'yoon', word: 'シュート', reading: 'shuuto', meaning: 'Cú sút' },
+      { char: 'ショ', romaji: 'sho', group: 'yoon', word: 'ショー', reading: 'shoo', meaning: 'Buổi diễn' },
+      { char: 'ジャ', romaji: 'ja', group: 'yoon', word: 'ジャム', reading: 'jamu', meaning: 'Mứt' },
+      { char: 'ジュ', romaji: 'ju', group: 'yoon', word: 'ジュース', reading: 'juusu', meaning: 'Nước ép' },
+      { char: 'ジョ', romaji: 'jo', group: 'yoon', word: 'ジョギング', reading: 'jogingu', meaning: 'Chạy bộ' },
+      { char: 'チャ', romaji: 'cha', group: 'yoon', word: 'チャンス', reading: 'chansu', meaning: 'Cơ hội' },
+      { char: 'チュ', romaji: 'chu', group: 'yoon', word: 'チューブ', reading: 'chuubu', meaning: 'Ống tuýp' },
+      { char: 'チョ', romaji: 'cho', group: 'yoon', word: 'チョコ', reading: 'choko', meaning: 'Sô-cô-la' },
+      { char: 'ニャ', romaji: 'nya', group: 'yoon', word: 'ニャー', reading: 'nyaa', meaning: 'Tiếng mèo' },
+      { char: 'ニュ', romaji: 'nyu', group: 'yoon', word: 'ニュース', reading: 'nyuusu', meaning: 'Tin tức' },
+      { char: 'ニョ', romaji: 'nyo', group: 'yoon', word: 'ニョッキ', reading: 'nyokki', meaning: 'Mì gnocchi' },
+      { char: 'ヒャ', romaji: 'hya', group: 'yoon', word: 'ヒャク', reading: 'hyaku', meaning: '100' },
+      { char: 'ヒュ', romaji: 'hyu', group: 'yoon', word: 'ヒューズ', reading: 'hyuuzu', meaning: 'Cầu chì' },
+      { char: 'ヒョ', romaji: 'hyo', group: 'yoon', word: 'ヒョウ', reading: 'hyou', meaning: 'Con báo' },
+      { char: 'ビャ', romaji: 'bya', group: 'yoon', word: 'ビャク', reading: 'byaku', meaning: 'Trăm (biến âm)' },
+      { char: 'ビュ', romaji: 'byu', group: 'yoon', word: 'ビュー', reading: 'byuu', meaning: 'Góc nhìn' },
+      { char: 'ビョ', romaji: 'byo', group: 'yoon', word: 'ビョウイン', reading: 'byouin', meaning: 'Bệnh viện' },
+      { char: 'ピャ', romaji: 'pya', group: 'yoon', word: 'ロッピャク', reading: 'roppyaku', meaning: '600' },
+      { char: 'ピュ', romaji: 'pyu', group: 'yoon', word: 'ピューマ', reading: 'pyuuma', meaning: 'Báo sư tử' },
+      { char: 'ピョ', romaji: 'pyo', group: 'yoon', word: 'ピョン', reading: 'pyon', meaning: 'Nhảy tưng' },
+      { char: 'ミャ', romaji: 'mya', group: 'yoon', word: 'ミャンマー', reading: 'myanmaa', meaning: 'Myanmar' },
+      { char: 'ミュ', romaji: 'myu', group: 'yoon', word: 'ミュージック', reading: 'myuujikku', meaning: 'Âm nhạc' },
+      { char: 'ミョ', romaji: 'myo', group: 'yoon', word: 'ミョウジ', reading: 'myouji', meaning: 'Họ (tên)' },
+      { char: 'リャ', romaji: 'rya', group: 'yoon', word: 'リャクゴ', reading: 'ryakugo', meaning: 'Từ viết tắt' },
+      { char: 'リュ', romaji: 'ryu', group: 'yoon', word: 'リュック', reading: 'ryukku', meaning: 'Ba lô' },
+      { char: 'リョ', romaji: 'ryo', group: 'yoon', word: 'リョコウ', reading: 'ryokou', meaning: 'Du lịch' },
+    ];
+
+    const KANJI_N5_DATA = [
+      // Số đếm (12)
+      { char: '一', hanViet: 'NHẤT', meaning: 'Số 1', group: 'numbers', radical: '一 (Nhất)', onyomi: 'イチ', kunyomi: 'ひと-つ', word: '一つ', reading: 'hitotsu', meaningEx: 'Một cái', strokeCount: 1, strokeSteps: ['Kéo 1 nét ngang thẳng từ trái sang phải.'], memoryTip: 'Đơn giản nhất: 1 nét ngang.' },
+      { char: '二', hanViet: 'NHỊ', meaning: 'Số 2', group: 'numbers', radical: '二 (Nhị)', onyomi: 'ニ', kunyomi: 'ふた-つ', word: '二人', reading: 'futari', meaningEx: 'Hai người', strokeCount: 2, strokeSteps: ['Ngang ngắn ở trên.', 'Ngang dài hơn ở dưới.'], memoryTip: '2 vạch ngang song song.' },
+      { char: '三', hanViet: 'TAM', meaning: 'Số 3', group: 'numbers', radical: '一 (Nhất)', onyomi: 'サン', kunyomi: 'みっ-つ', word: '三月', reading: 'sangatsu', meaningEx: 'Tháng 3', strokeCount: 3, strokeSteps: ['Ngang trên vừa.', 'Ngang giữa ngắn nhất.', 'Ngang dưới dài nhất.'], memoryTip: '3 vạch ngang.' },
+      { char: '四', hanViet: 'TỨ', meaning: 'Số 4', group: 'numbers', radical: '囗 (Vi)', onyomi: 'シ', kunyomi: 'よん / よっ-つ', word: '四月', reading: 'shigatsu', meaningEx: 'Tháng 4', strokeCount: 5, strokeSteps: ['Dọc trái.', 'Ngang trên gập phải.', 'Phẩy trong trái.', 'Gập trong phải.', 'Đóng đáy.'], memoryTip: 'Khung 4 cạnh.' },
+      { char: '五', hanViet: 'NGŨ', meaning: 'Số 5', group: 'numbers', radical: '二 (Nhị)', onyomi: 'ゴ', kunyomi: 'いつ-つ', word: '五月', reading: 'gogatsu', meaningEx: 'Tháng 5', strokeCount: 4, strokeSteps: ['Ngang trên.', 'Dọc hơi nghiêng.', 'Ngang giữa gập xuống.', 'Ngang đáy dài.'], memoryTip: 'Nét 2 hơi nghiêng.' },
+      { char: '六', hanViet: 'LỤC', meaning: 'Số 6', group: 'numbers', radical: '八 (Bát)', onyomi: 'ロク', kunyomi: 'むっ-つ', word: '六月', reading: 'rokugatsu', meaningEx: 'Tháng 6', strokeCount: 4, strokeSteps: ['Chấm đỉnh.', 'Ngang dài.', 'Phẩy trái.', 'Chấm phải.'], memoryTip: 'Như người đội nón.' },
+      { char: '七', hanViet: 'THẤT', meaning: 'Số 7', group: 'numbers', radical: '一 (Nhất)', onyomi: 'シチ', kunyomi: 'なな-つ', word: '七日', reading: 'nanoka', meaningEx: 'Ngày 7', strokeCount: 2, strokeSteps: ['Ngang hơi chếch lên.', 'Dọc xuyên rồi uốn móc.'], memoryTip: 'Giống số 7 lộn ngược.' },
+      { char: '八', hanViet: 'BÁT', meaning: 'Số 8', group: 'numbers', radical: '八 (Bát)', onyomi: 'ハチ', kunyomi: 'やっ-つ', word: '八月', reading: 'hachigatsu', meaningEx: 'Tháng 8', strokeCount: 2, strokeSteps: ['Phẩy trái.', 'Mác phải dài hơn.'], memoryTip: 'Hai nét mở rộng.' },
+      { char: '九', hanViet: 'CỬU', meaning: 'Số 9', group: 'numbers', radical: '乙 (Ất)', onyomi: 'キュウ / ク', kunyomi: 'ここの-つ', word: '九時', reading: 'kuji', meaningEx: '9 giờ', strokeCount: 2, strokeSteps: ['Phẩy cong xuống trái.', 'Ngang cắt qua rồi hất móc.'], memoryTip: 'Đuôi nét 2 hất nhẹ.' },
+      { char: '十', hanViet: 'THẬP', meaning: 'Số 10', group: 'numbers', radical: '十 (Thập)', onyomi: 'ジュウ', kunyomi: 'とお', word: '十月', reading: 'juugatsu', meaningEx: 'Tháng 10', strokeCount: 2, strokeSteps: ['Ngang thẳng.', 'Dọc cắt chính giữa.'], memoryTip: 'Hình chữ thập.' },
+      { char: '百', hanViet: 'BÁCH', meaning: '100', group: 'numbers', radical: '白 (Bạch)', onyomi: 'ヒャク', kunyomi: 'もも', word: '百円', reading: 'hyakuen', meaningEx: '100 yên', strokeCount: 6, strokeSteps: ['Ngang trên.', 'Phẩy ngắn.', 'Viết chữ 日 bên dưới.'], memoryTip: '一 trên chữ 白.' },
+      { char: '千', hanViet: 'THIÊN', meaning: '1000', group: 'numbers', radical: '十 (Thập)', onyomi: 'セン', kunyomi: 'ち', word: '千円', reading: 'senen', meaningEx: '1000 yên', strokeCount: 3, strokeSteps: ['Phẩy ngang trên.', 'Ngang dài.', 'Dọc thẳng xuyên giữa.'], memoryTip: 'Chữ 十 thêm nét phẩy trên.' },
+      // Thời gian & Thiên nhiên (12)
+      { char: '日', hanViet: 'NHẬT', meaning: 'Ngày / Mặt trời', group: 'nature', radical: '日 (Nhật)', onyomi: 'ニチ / ジツ', kunyomi: 'ひ / -か', word: '日本', reading: 'nihon', meaningEx: 'Nhật Bản', strokeCount: 4, strokeSteps: ['Dọc trái.', 'Ngang gập phải.', 'Ngang giữa.', 'Đóng đáy.'], memoryTip: 'Hình mặt trời.' },
+      { char: '月', hanViet: 'NGUYỆT', meaning: 'Tháng / Mặt trăng', group: 'nature', radical: '月 (Nguyệt)', onyomi: 'ゲツ / ガツ', kunyomi: 'つき', word: '月曜日', reading: 'getsuyoubi', meaningEx: 'Thứ Hai', strokeCount: 4, strokeSteps: ['Phẩy cong trái.', 'Ngang gập móc phải.', '2 nét ngang trong.'], memoryTip: 'Hình trăng lưỡi liềm.' },
+      { char: '火', hanViet: 'HỎA', meaning: 'Lửa', group: 'nature', radical: '火 (Hỏa)', onyomi: 'カ', kunyomi: 'ひ', word: '火曜日', reading: 'kayoubi', meaningEx: 'Thứ Ba', strokeCount: 4, strokeSteps: ['Chấm trái.', 'Phẩy phải.', 'Phẩy dài trái.', 'Mác dài phải.'], memoryTip: 'Ngọn lửa cháy.' },
+      { char: '水', hanViet: 'THỦY', meaning: 'Nước', group: 'nature', radical: '水 (Thủy)', onyomi: 'スイ', kunyomi: 'みず', word: '水曜日', reading: 'suiyoubi', meaningEx: 'Thứ Tư', strokeCount: 4, strokeSteps: ['Dọc móc giữa.', 'Ngang gập phẩy trái.', 'Phẩy ngắn phải.', 'Mác phải.'], memoryTip: 'Dòng nước chảy.' },
+      { char: '木', hanViet: 'MỘC', meaning: 'Cây / Gỗ', group: 'nature', radical: '木 (Mộc)', onyomi: 'モク', kunyomi: 'き', word: '木曜日', reading: 'mokuyoubi', meaningEx: 'Thứ Năm', strokeCount: 4, strokeSteps: ['Ngang.', 'Dọc giữa.', 'Phẩy trái.', 'Mác phải.'], memoryTip: 'Hình cái cây.' },
+      { char: '金', hanViet: 'KIM', meaning: 'Vàng / Tiền', group: 'nature', radical: '金 (Kim)', onyomi: 'キン', kunyomi: 'かね', word: '金曜日', reading: 'kinyoubi', meaningEx: 'Thứ Sáu', strokeCount: 8, strokeSteps: ['Mái phẩy mác.', '2 ngang.', 'Dọc giữa.', 'Chấm, phẩy, đáy.'], memoryTip: 'Vàng dưới mái.' },
+      { char: '土', hanViet: 'THỔ', meaning: 'Đất', group: 'nature', radical: '土 (Thổ)', onyomi: 'ド / ト', kunyomi: 'つち', word: '土曜日', reading: 'doyoubi', meaningEx: 'Thứ Bảy', strokeCount: 3, strokeSteps: ['Ngang ngắn.', 'Dọc giữa.', 'Ngang đáy dài.'], memoryTip: 'Nét dưới dài hơn nét trên.' },
+      { char: '年', hanViet: 'NIÊN', meaning: 'Năm', group: 'nature', radical: '干 (Can)', onyomi: 'ネン', kunyomi: 'とし', word: '今年', reading: 'kotoshi', meaningEx: 'Năm nay', strokeCount: 6, strokeSteps: ['Phẩy trên trái.', 'Ngang trên.', 'Ngang giữa.', 'Dọc trái.', 'Ngang dài.', 'Dọc dài.'], memoryTip: 'Dùng chỉ năm & tuổi.' },
+      { char: '山', hanViet: 'SƠN', meaning: 'Núi', group: 'nature', radical: '山 (Sơn)', onyomi: 'サン', kunyomi: 'やま', word: 'ふじ山', reading: 'fujisan', meaningEx: 'Núi Phú Sĩ', strokeCount: 3, strokeSteps: ['Dọc giữa cao nhất.', 'Dọc trái gập ngang.', 'Dọc phải.'], memoryTip: '3 đỉnh núi.' },
+      { char: '川', hanViet: 'XUYÊN', meaning: 'Sông', group: 'nature', radical: '巛 (Xuyên)', onyomi: 'セン', kunyomi: 'かわ', word: '川口', reading: 'kawaguchi', meaningEx: 'Cửa sông', strokeCount: 3, strokeSteps: ['Phẩy cong trái.', 'Dọc ngắn giữa.', 'Dọc dài phải.'], memoryTip: '3 dòng chảy.' },
+      { char: '田', hanViet: 'ĐIỀN', meaning: 'Ruộng', group: 'nature', radical: '田 (Điền)', onyomi: 'デン', kunyomi: 'た', word: '水田', reading: 'suiden', meaningEx: 'Ruộng nước', strokeCount: 5, strokeSteps: ['Khung chữ 口.', 'Ngang giữa.', 'Dọc giữa.', 'Đóng đáy.'], memoryTip: 'Thửa ruộng chia 4 ô.' },
+      { char: '天', hanViet: 'THIÊN', meaning: 'Trời', group: 'nature', radical: '大 (Đại)', onyomi: 'テン', kunyomi: 'あめ', word: '天気', reading: 'tenki', meaningEx: 'Thời tiết', strokeCount: 4, strokeSteps: ['Ngang ngắn.', 'Ngang dài.', 'Phẩy trái.', 'Mác phải.'], memoryTip: '一 đặt trên chữ 大.' },
+      // Con người & Cơ thể (11)
+      { char: '人', hanViet: 'NHÂN', meaning: 'Người', group: 'people', radical: '人 (Nhân)', onyomi: 'ジン / ニン', kunyomi: 'ひと', word: '日本人', reading: 'nihonjin', meaningEx: 'Người Nhật', strokeCount: 2, strokeSteps: ['Phẩy dài trái.', 'Mác dài phải.'], memoryTip: 'Hai chân bước đi.' },
+      { char: '男', hanViet: 'NAM', meaning: 'Đàn ông', group: 'people', radical: '田 (Điền)', onyomi: 'ダン', kunyomi: 'おとこ', word: '男の人', reading: 'otoko no hito', meaningEx: 'Người đàn ông', strokeCount: 7, strokeSteps: ['Chữ 田 ở trên.', 'Chữ 力 ở dưới.'], memoryTip: 'Có sức lực làm ruộng.' },
+      { char: '女', hanViet: 'NỮ', meaning: 'Phụ nữ', group: 'people', radical: '女 (Nữ)', onyomi: 'ジョ', kunyomi: 'おんな', word: '女の人', reading: 'onna no hito', meaningEx: 'Người phụ nữ', strokeCount: 3, strokeSteps: ['Phẩy gập xiên.', 'Phẩy cong phải.', 'Ngang dài xuyên qua.'], memoryTip: 'Nét ngang cuối giữ cân bằng.' },
+      { char: '子', hanViet: 'TỬ', meaning: 'Trẻ em', group: 'people', radical: '子 (Tử)', onyomi: 'シ', kunyomi: 'こ', word: '子ども', reading: 'kodomo', meaningEx: 'Trẻ em', strokeCount: 3, strokeSteps: ['Ngang phẩy trái.', 'Dọc cong móc.', 'Ngang dài giữa.'], memoryTip: 'Đứa trẻ dang tay.' },
+      { char: '目', hanViet: 'MỤC', meaning: 'Mắt', group: 'people', radical: '目 (Mục)', onyomi: 'モク', kunyomi: 'め', word: '目薬', reading: 'megusuri', meaningEx: 'Thuốc nhỏ mắt', strokeCount: 5, strokeSteps: ['Khung dọc.', '2 nét ngang trong.', 'Đóng đáy.'], memoryTip: 'Khung đứng có 2 vạch.' },
+      { char: '口', hanViet: 'KHẨU', meaning: 'Miệng', group: 'people', radical: '口 (Khẩu)', onyomi: 'コウ', kunyomi: 'くち', word: '入口', reading: 'iriguchi', meaningEx: 'Lối vào', strokeCount: 3, strokeSteps: ['Dọc trái.', 'Ngang gập phải.', 'Đóng đáy.'], memoryTip: 'Miệng mở vuông.' },
+      { char: '耳', hanViet: 'NHĨ', meaning: 'Tai', group: 'people', radical: '耳 (Nhĩ)', onyomi: 'ジ', kunyomi: 'みみ', word: '耳', reading: 'mimi', meaningEx: 'Đôi tai', strokeCount: 6, strokeSteps: ['Ngang trên.', 'Dọc trái.', 'Dọc phải dài.', '2 ngang giữa.', 'Đóng hất lên.'], memoryTip: 'Cột phải dài hơn.' },
+      { char: '手', hanViet: 'THỦ', meaning: 'Tay', group: 'people', radical: '手 (Thủ)', onyomi: 'シュ', kunyomi: 'て', word: '手紙', reading: 'tegami', meaningEx: 'Bức thư', strokeCount: 4, strokeSteps: ['Phẩy ngang trên.', 'Ngang giữa.', 'Ngang dưới dài.', 'Dọc cong móc.'], memoryTip: 'Nét cuối có móc.' },
+      { char: '足', hanViet: 'TÚC', meaning: 'Chân / Đủ', group: 'people', radical: '足 (Túc)', onyomi: 'ソク', kunyomi: 'あし', word: '足', reading: 'ashi', meaningEx: 'Chân', strokeCount: 7, strokeSteps: ['Chữ 口 trên.', 'Dọc giữa.', 'Ngang ngắn.', 'Phẩy trái.', 'Mác phải.'], memoryTip: 'Bước chân vững chắc.' },
+      { char: '心', hanViet: 'TÂM', meaning: 'Tim / Lòng', group: 'people', radical: '心 (Tâm)', onyomi: 'シン', kunyomi: 'こころ', word: '安心', reading: 'anshin', meaningEx: 'Yên tâm', strokeCount: 4, strokeSteps: ['Chấm trái.', 'Nét cong dài móc.', 'Chấm giữa.', 'Chấm phải.'], memoryTip: '3 dấu chấm đều.' },
+      { char: '名', hanViet: 'DANH', meaning: 'Tên', group: 'people', radical: '口 (Khẩu)', onyomi: 'メイ', kunyomi: 'な', word: '名前', reading: 'namae', meaningEx: 'Tên gọi', strokeCount: 6, strokeSteps: ['Chữ 夕 ở trên.', 'Chữ 口 ở dưới.'], memoryTip: 'Tối trời gọi miệng xưng tên.' },
+      // Phương hướng & Cơ bản (10)
+      { char: '上', hanViet: 'THƯỢNG', meaning: 'Trên / Lên', group: 'places', radical: '一 (Nhất)', onyomi: 'ジョウ', kunyomi: 'うえ', word: '上手', reading: 'jouzu', meaningEx: 'Giỏi', strokeCount: 3, strokeSteps: ['Dọc giữa.', 'Ngang ngắn phải.', 'Ngang đáy dài.'], memoryTip: 'Chỉ hướng lên trên.' },
+      { char: '下', hanViet: 'HẠ', meaning: 'Dưới / Xuống', group: 'places', radical: '一 (Nhất)', onyomi: 'カ', kunyomi: 'した', word: '下手', reading: 'heta', meaningEx: 'Kém', strokeCount: 3, strokeSteps: ['Ngang trên dài.', 'Dọc giữa.', 'Chấm phải.'], memoryTip: 'Chỉ hướng xuống dưới.' },
+      { char: '中', hanViet: 'TRUNG', meaning: 'Giữa / Trong', group: 'places', radical: '丨 (Cổn)', onyomi: 'チュウ', kunyomi: 'なか', word: '中国', reading: 'chuugoku', meaningEx: 'Trung Quốc', strokeCount: 4, strokeSteps: ['Viết chữ 口.', 'Dọc dài xuyên chính giữa.'], memoryTip: 'Nét dọc xuyên tâm.' },
+      { char: '左', hanViet: 'TẢ', meaning: 'Bên trái', group: 'places', radical: '工 (Công)', onyomi: 'サ', kunyomi: 'ひだり', word: '左手', reading: 'hidarite', meaningEx: 'Tay trái', strokeCount: 5, strokeSteps: ['Ngang trên.', 'Phẩy dài.', 'Viết chữ 工 bên trong.'], memoryTip: 'Dưới có chữ 工.' },
+      { char: '右', hanViet: 'HỮU', meaning: 'Bên phải', group: 'places', radical: '口 (Khẩu)', onyomi: 'ウ', kunyomi: 'みぎ', word: '右手', reading: 'migite', meaningEx: 'Tay phải', strokeCount: 5, strokeSteps: ['Phẩy dài trước.', 'Ngang cắt qua.', 'Viết chữ 口 dưới.'], memoryTip: 'Dưới có chữ 口.' },
+      { char: '本', hanViet: 'BẢN', meaning: 'Sách / Gốc', group: 'places', radical: '木 (Mộc)', onyomi: 'ホン', kunyomi: 'もと', word: '日本', reading: 'nihon', meaningEx: 'Nhật Bản', strokeCount: 5, strokeSteps: ['Chữ 木.', 'Gạch ngang đánh dấu gốc.'], memoryTip: '木 thêm 1 vạch gốc.' },
+      { char: '学', hanViet: 'HỌC', meaning: 'Học tập', group: 'places', radical: '子 (Tử)', onyomi: 'ガク', kunyomi: 'まな-ぶ', word: '学生', reading: 'gakusei', meaningEx: 'Học sinh', strokeCount: 8, strokeSteps: ['3 nét trên.', 'Mái 冖.', 'Chữ 子 bên dưới.'], memoryTip: 'Trẻ con dưới mái nhà học.' },
+      { char: '校', hanViet: 'HIỆU', meaning: 'Trường học', group: 'places', radical: '木 (Mộc)', onyomi: 'コウ', kunyomi: '', word: '学校', reading: 'gakkou', meaningEx: 'Trường học', strokeCount: 10, strokeSteps: ['Bộ 木 trái.', 'Chữ 交 phải.'], memoryTip: 'Đi cùng 学 → 学校.' },
+      { char: '駅', hanViet: 'DỊCH', meaning: 'Nhà ga', group: 'places', radical: '馬 (Mã)', onyomi: 'エキ', kunyomi: '', word: '東京駅', reading: 'toukyoueki', meaningEx: 'Ga Tokyo', strokeCount: 14, strokeSteps: ['Bộ 馬 trái.', 'Chữ 尺 phải.'], memoryTip: 'Trạm ngựa xưa nay là ga.' },
+      { char: '国', hanViet: 'QUỐC', meaning: 'Đất nước', group: 'places', radical: '囗 (Vi)', onyomi: 'コク', kunyomi: 'くに', word: '外国', reading: 'gaikoku', meaningEx: 'Nước ngoài', strokeCount: 8, strokeSteps: ['Khung biên giới.', 'Chữ 玉 (ngọc) trong.', 'Đóng đáy.'], memoryTip: 'Ngọc quý trong biên giới.' },
+      // Động & Tính từ cơ bản (5)
+      { char: '大', hanViet: 'ĐẠI', meaning: 'To lớn', group: 'verbs_n5', radical: '大 (Đại)', onyomi: 'ダイ / タイ', kunyomi: 'おお-きい', word: '大きい', reading: 'ookii', meaningEx: 'To lớn', strokeCount: 3, strokeSteps: ['Ngang dài.', 'Phẩy trái.', 'Mác phải.'], memoryTip: 'Người dang tay.' },
+      { char: '小', hanViet: 'TIỂU', meaning: 'Nhỏ bé', group: 'verbs_n5', radical: '小 (Tiểu)', onyomi: 'ショウ', kunyomi: 'ちい-さい', word: '小さい', reading: 'chiisai', meaningEx: 'Nhỏ bé', strokeCount: 3, strokeSteps: ['Dọc móc giữa.', 'Chấm trái.', 'Chấm phải.'], memoryTip: 'Trục giữa viết trước.' },
+      { char: '行', hanViet: 'HÀNH', meaning: 'Đi', group: 'verbs_n5', radical: '行 (Hành)', onyomi: 'コウ', kunyomi: 'い-く', word: '行く', reading: 'iku', meaningEx: 'Đi', strokeCount: 6, strokeSteps: ['Bộ 彳 trái.', 'Ngang trên, ngang dưới, dọc móc phải.'], memoryTip: 'Ngã tư đường.' },
+      { char: '見', hanViet: 'KIẾN', meaning: 'Nhìn / Xem', group: 'verbs_n5', radical: '見 (Kiến)', onyomi: 'ケン', kunyomi: 'み-る', word: '見る', reading: 'miru', meaningEx: 'Nhìn / Xem', strokeCount: 7, strokeSteps: ['Chữ 目 trên.', 'Bộ 儿 dưới.'], memoryTip: 'Mắt trên đôi chân.' },
+      { char: '食', hanViet: 'THỰC', meaning: 'Ăn', group: 'verbs_n5', radical: '食 (Thực)', onyomi: 'ショク', kunyomi: 'た-べる', word: '食べる', reading: 'taberu', meaningEx: 'Ăn', strokeCount: 9, strokeSteps: ['Mái phẩy mác.', 'Phần 良 bên dưới.'], memoryTip: 'Dưới mái nhà ăn cơm.' },
+    ];
+
+    const KANJI_N4_DATA = [
+      // Học tập & Công việc (10)
+      { char: '会', hanViet: 'HỘI', meaning: 'Gặp gỡ / Hội họp', group: 'work', radical: '人 (Nhân)', onyomi: 'カイ', kunyomi: 'あ-う', word: '会社', reading: 'kaisha', meaningEx: 'Công ty', strokeCount: 6, strokeSteps: ['Mái 人 trên.', 'Chữ 云 dưới.'], memoryTip: 'Tụ họp dưới mái.' },
+      { char: '社', hanViet: 'XÃ', meaning: 'Công ty', group: 'work', radical: '示 (Thị)', onyomi: 'シャ', kunyomi: 'やしろ', word: '社員', reading: 'shain', meaningEx: 'Nhân viên', strokeCount: 7, strokeSteps: ['Bộ 礻 trái.', 'Chữ 土 phải.'], memoryTip: 'Đi với 会 → 会社.' },
+      { char: '働', hanViet: 'ĐỘNG', meaning: 'Làm việc', group: 'work', radical: '人 (Nhân)', onyomi: 'ドウ', kunyomi: 'はたら-く', word: '働く', reading: 'hataraku', meaningEx: 'Làm việc', strokeCount: 13, strokeSteps: ['Bộ 亻 trái.', 'Chữ 動 phải.'], memoryTip: 'Người vận động = làm việc.' },
+      { char: '研', hanViet: 'NGHIÊN', meaning: 'Nghiên cứu', group: 'work', radical: '石 (Thạch)', onyomi: 'ケン', kunyomi: 'と-ぐ', word: '研究', reading: 'kenkyuu', meaningEx: 'Nghiên cứu', strokeCount: 9, strokeSteps: ['Bộ 石 trái.', 'Chữ 开 phải.'], memoryTip: 'Mài giũa như đá.' },
+      { char: '究', hanViet: 'CỨU', meaning: 'Nghiên cứu sâu', group: 'work', radical: '穴 (Huyệt)', onyomi: 'キュウ', kunyomi: 'きわ-める', word: '研究室', reading: 'kenkyuushitsu', meaningEx: 'Phòng nghiên cứu', strokeCount: 7, strokeSteps: ['Bộ 穴 trên.', 'Chữ 九 dưới.'], memoryTip: 'Đi cùng 研 → 研究.' },
+      { char: '験', hanViet: 'NGHIỆM', meaning: 'Kiểm tra / Thi', group: 'work', radical: '馬 (Mã)', onyomi: 'ケン', kunyomi: '', word: '試験', reading: 'shiken', meaningEx: 'Kỳ thi', strokeCount: 18, strokeSteps: ['Bộ 馬 trái.', 'Chữ 僉 phải.'], memoryTip: 'Gặp trong 試験, 経験.' },
+      { char: '質', hanViet: 'CHẤT', meaning: 'Chất lượng / Hỏi', group: 'work', radical: '貝 (Bối)', onyomi: 'シツ', kunyomi: '', word: '質問', reading: 'shitsumon', meaningEx: 'Câu hỏi', strokeCount: 15, strokeSteps: ['2 bộ 斤 trên.', 'Chữ 貝 dưới.'], memoryTip: 'Đọc しつ trong 質問.' },
+      { char: '問', hanViet: 'VẤN', meaning: 'Hỏi / Vấn đề', group: 'work', radical: '口 (Khẩu)', onyomi: 'モン', kunyomi: 'と-う', word: '問題', reading: 'mondai', meaningEx: 'Vấn đề', strokeCount: 11, strokeSteps: ['Chữ 門 ngoài.', 'Chữ 口 giữa.'], memoryTip: 'Mở miệng hỏi ở cổng.' },
+      { char: '題', hanViet: 'ĐỀ', meaning: 'Đề tài', group: 'work', radical: '頁 (Hiệt)', onyomi: 'ダイ', kunyomi: '', word: '宿題', reading: 'shukudai', meaningEx: 'Bài tập về nhà', strokeCount: 18, strokeSteps: ['Chữ 是 trái dưới.', 'Bộ 頁 phải.'], memoryTip: 'Gặp trong 宿題, 問題.' },
+      { char: '答', hanViet: 'ĐÁP', meaning: 'Trả lời', group: 'work', radical: '竹 (Trúc)', onyomi: 'トウ', kunyomi: 'こた-える', word: '答え', reading: 'kotae', meaningEx: 'Đáp án', strokeCount: 12, strokeSteps: ['Bộ 竹 trên.', 'Chữ 合 dưới.'], memoryTip: 'Trả lời phù hợp.' },
+      // Di chuyển & Xã hội (10)
+      { char: '家', hanViet: 'GIA', meaning: 'Nhà / Gia đình', group: 'society', radical: '宀 (Miên)', onyomi: 'カ', kunyomi: 'いえ', word: '家族', reading: 'kazoku', meaningEx: 'Gia đình', strokeCount: 10, strokeSteps: ['Mái nhà 宀 trên.', 'Chữ 豕 dưới.'], memoryTip: 'Mái nhà ấm no.' },
+      { char: '族', hanViet: 'TỘC', meaning: 'Gia tộc', group: 'society', radical: '方 (Phương)', onyomi: 'ゾク', kunyomi: '', word: '家族', reading: 'kazoku', meaningEx: 'Gia đình', strokeCount: 11, strokeSteps: ['Bộ 方 trái.', 'Phần phải.'], memoryTip: 'Nhớ từ 家族 (kazoku).' },
+      { char: '旅', hanViet: 'LỮ', meaning: 'Du lịch', group: 'society', radical: '方 (Phương)', onyomi: 'リョ', kunyomi: 'たび', word: '旅行', reading: 'ryokou', meaningEx: 'Du lịch', strokeCount: 10, strokeSteps: ['Bộ 方 trái.', 'Phần cờ hiệu phải.'], memoryTip: 'Đi với 行 → 旅行.' },
+      { char: '病', hanViet: 'BỆNH', meaning: 'Bệnh tật', group: 'society', radical: '疒 (Nạch)', onyomi: 'ビョウ', kunyomi: 'やまい', word: '病院', reading: 'byouin', meaningEx: 'Bệnh viện', strokeCount: 10, strokeSteps: ['Bộ 疒 bao ngoài.', 'Chữ 丙 trong.'], memoryTip: 'Bộ 疒 chỉ bệnh.' },
+      { char: '院', hanViet: 'VIỆN', meaning: 'Viện / Tòa nhà', group: 'society', radical: '阜 (Phụ)', onyomi: 'イン', kunyomi: '', word: '病院', reading: 'byouin', meaningEx: 'Bệnh viện', strokeCount: 10, strokeSteps: ['Bộ 阝 trái.', 'Chữ 完 phải.'], memoryTip: 'Gặp trong 病院.' },
+      { char: '薬', hanViet: 'DƯỢC', meaning: 'Thuốc', group: 'society', radical: '艸 (Thảo)', onyomi: 'ヤク', kunyomi: 'くすり', word: '薬局', reading: 'yakkyoku', meaningEx: 'Hiệu thuốc', strokeCount: 16, strokeSteps: ['Bộ 艹 trên.', 'Chữ 楽 dưới.'], memoryTip: 'Cỏ giúp khỏe vui = thuốc.' },
+      { char: '料', hanViet: 'LIỆU', meaning: 'Nguyên liệu / Phí', group: 'society', radical: '斗 (Đẩu)', onyomi: 'リョウ', kunyomi: '', word: '料理', reading: 'ryouri', meaningEx: 'Nấu ăn', strokeCount: 10, strokeSteps: ['Chữ 米 trái.', 'Chữ 斗 phải.'], memoryTip: 'Đong gạo nấu ăn.' },
+      { char: '理', hanViet: 'LÝ', meaning: 'Lý do', group: 'society', radical: '玉 (Ngọc)', onyomi: 'リ', kunyomi: '', word: '理由', reading: 'riyuu', meaningEx: 'Lý do', strokeCount: 11, strokeSteps: ['Bộ 王 trái.', 'Chữ 里 phải.'], memoryTip: 'Gặp trong 料理, 理由.' },
+      { char: '銀', hanViet: 'NGÂN', meaning: 'Bạc / Ngân hàng', group: 'society', radical: '金 (Kim)', onyomi: 'ギン', kunyomi: '', word: '銀行', reading: 'ginkou', meaningEx: 'Ngân hàng', strokeCount: 14, strokeSteps: ['Bộ 金 trái.', 'Chữ 艮 phải.'], memoryTip: 'Liên quan tiền bạc.' },
+      { char: '市', hanViet: 'THỊ', meaning: 'Thành phố / Chợ', group: 'society', radical: '巾 (Cân)', onyomi: 'シ', kunyomi: 'いち', word: '市場', reading: 'ichiba', meaningEx: 'Chợ', strokeCount: 5, strokeSteps: ['Chấm, ngang trên.', 'Chữ 巾 dưới.'], memoryTip: 'Dùng cho tên thành phố.' },
+      // Tự nhiên & Thời tiết (10)
+      { char: '空', hanViet: 'KHÔNG', meaning: 'Bầu trời / Trống', group: 'weather', radical: '穴 (Huyệt)', onyomi: 'クウ', kunyomi: 'そら', word: '空港', reading: 'kuukou', meaningEx: 'Sân bay', strokeCount: 8, strokeSteps: ['Bộ 穴 trên.', 'Chữ 工 dưới.'], memoryTip: 'Không gian trên cao.' },
+      { char: '雨', hanViet: 'VŨ', meaning: 'Mưa', group: 'weather', radical: '雨 (Vũ)', onyomi: 'ウ', kunyomi: 'あめ', word: '大雨', reading: 'ooame', meaningEx: 'Mưa to', strokeCount: 8, strokeSteps: ['Ngang trên.', 'Khung dọc móc.', 'Dọc giữa.', '4 giọt mưa.'], memoryTip: '4 hạt mưa rơi.' },
+      { char: '雪', hanViet: 'TUYẾT', meaning: 'Tuyết', group: 'weather', radical: '雨 (Vũ)', onyomi: 'セツ', kunyomi: 'ゆき', word: '大雪', reading: 'ooyuki', meaningEx: 'Tuyết lớn', strokeCount: 11, strokeSteps: ['Bộ 雨 trên.', 'Chữ ヨ dưới.'], memoryTip: 'Mưa đông kết thành tuyết.' },
+      { char: '風', hanViet: 'PHONG', meaning: 'Gió', group: 'weather', radical: '風 (Phong)', onyomi: 'フウ', kunyomi: 'かぜ', word: '台風', reading: 'taifuu', meaningEx: 'Bão', strokeCount: 9, strokeSteps: ['Khung 几 ngoài.', 'Chữ 虫 bên trong.'], memoryTip: 'Gió mang theo tiếng rít.' },
+      { char: '海', hanViet: 'HẢI', meaning: 'Biển', group: 'weather', radical: '水 (Thủy)', onyomi: 'カイ', kunyomi: 'うみ', word: '海外', reading: 'kaigai', meaningEx: 'Nước ngoài', strokeCount: 9, strokeSteps: ['Bộ 氵 trái.', 'Chữ 毎 phải.'], memoryTip: 'Biển nước bao la.' },
+      { char: '花', hanViet: 'HOA', meaning: 'Hoa', group: 'weather', radical: '艸 (Thảo)', onyomi: 'カ', kunyomi: 'はな', word: '花見', reading: 'hanami', meaningEx: 'Ngắm hoa', strokeCount: 7, strokeSteps: ['Bộ 艹 trên.', 'Chữ 化 dưới.'], memoryTip: 'Cây cỏ biến hóa thành hoa.' },
+      { char: '春', hanViet: 'XUÂN', meaning: 'Mùa xuân', group: 'weather', radical: '日 (Nhật)', onyomi: 'シュン', kunyomi: 'はる', word: '春休み', reading: 'haruyasumi', meaningEx: 'Nghỉ xuân', strokeCount: 9, strokeSteps: ['3 ngang, phẩy mác.', 'Chữ 日 dưới.'], memoryTip: 'Mùa ấm áp.' },
+      { char: '夏', hanViet: 'HẠ', meaning: 'Mùa hè', group: 'weather', radical: '夂 (Tuy)', onyomi: 'カ', kunyomi: 'なつ', word: '夏休み', reading: 'natsuyasumi', meaningEx: 'Nghỉ hè', strokeCount: 10, strokeSteps: ['Ngang phẩy.', 'Chữ 目.', 'Bộ 夂 dưới.'], memoryTip: 'Mùa nóng nhất.' },
+      { char: '秋', hanViet: 'THU', meaning: 'Mùa thu', group: 'weather', radical: '禾 (Hòa)', onyomi: 'シュウ', kunyomi: 'あき', word: '秋', reading: 'aki', meaningEx: 'Mùa thu', strokeCount: 9, strokeSteps: ['Bộ 禾 trái.', 'Chữ 火 phải.'], memoryTip: 'Lúa chín vàng rực lửa.' },
+      { char: '冬', hanViet: 'ĐÔNG', meaning: 'Mùa đông', group: 'weather', radical: '夂 (Tuy)', onyomi: 'トウ', kunyomi: 'ふゆ', word: '冬休み', reading: 'fuyuyasumi', meaningEx: 'Nghỉ đông', strokeCount: 5, strokeSteps: ['Bộ 夂 trên.', '2 dấu chấm băng dưới.'], memoryTip: '2 giọt băng giá.' },
+      // Tính chất & Hoạt động (10)
+      { char: '新', hanViet: 'TÂN', meaning: 'Mới', group: 'concepts', radical: '斤 (Cân)', onyomi: 'シン', kunyomi: 'あたら-しい', word: '新しい', reading: 'atarashii', meaningEx: 'Mới', strokeCount: 13, strokeSteps: ['立 trên 木 trái.', 'Bộ 斤 phải.'], memoryTip: 'Đẽo gỗ mới bằng rìu.' },
+      { char: '古', hanViet: 'CỔ', meaning: 'Cũ', group: 'concepts', radical: '口 (Khẩu)', onyomi: 'コ', kunyomi: 'ふる-い', word: '古い', reading: 'furui', meaningEx: 'Cũ', strokeCount: 5, strokeSteps: ['Chữ 十 trên.', 'Chữ 口 dưới.'], memoryTip: 'Truyền qua 10 miệng.' },
+      { char: '早', hanViet: 'TẢO', meaning: 'Sớm', group: 'concepts', radical: '日 (Nhật)', onyomi: 'ソウ', kunyomi: 'はや-い', word: '早い', reading: 'hayai', meaningEx: 'Sớm', strokeCount: 6, strokeSteps: ['Chữ 日 trên.', 'Chữ 十 dưới.'], memoryTip: 'Mặt trời vừa mọc.' },
+      { char: '明', hanViet: 'MINH', meaning: 'Sáng', group: 'concepts', radical: '日 (Nhật)', onyomi: 'メイ', kunyomi: 'あか-るい', word: '明るい', reading: 'akarui', meaningEx: 'Sáng sủa', strokeCount: 8, strokeSteps: ['Chữ 日 trái.', 'Chữ 月 phải.'], memoryTip: 'Mặt trời + mặt trăng.' },
+      { char: '強', hanViet: 'CƯỜNG', meaning: 'Mạnh', group: 'concepts', radical: '弓 (Cung)', onyomi: 'キョウ', kunyomi: 'つよ-い', word: '強い', reading: 'tsuyoi', meaningEx: 'Mạnh mẽ', strokeCount: 11, strokeSteps: ['Bộ 弓 trái.', 'Chữ ム trên 虫 phải.'], memoryTip: 'Gặp trong 勉強.' },
+      { char: '弱', hanViet: 'NHƯỢC', meaning: 'Yếu', group: 'concepts', radical: '弓 (Cung)', onyomi: 'ジャク', kunyomi: 'よわ-い', word: '弱い', reading: 'yowai', meaningEx: 'Yếu đuối', strokeCount: 10, strokeSteps: ['2 bộ 弓 song song.'], memoryTip: 'Trái nghĩa với 強.' },
+      { char: '重', hanViet: 'TRỌNG', meaning: 'Nặng', group: 'concepts', radical: '里 (Lý)', onyomi: 'ジュウ', kunyomi: 'おも-い', word: '重い', reading: 'omoi', meaningEx: 'Nặng', strokeCount: 9, strokeSteps: ['Phẩy ngang trên.', 'Chữ 里 xuyên dọc.'], memoryTip: 'Gặp trong 重要.' },
+      { char: '軽', hanViet: 'KHINH', meaning: 'Nhẹ', group: 'concepts', radical: '車 (Xa)', onyomi: 'ケイ', kunyomi: 'かる-い', word: '軽い', reading: 'karui', meaningEx: 'Nhẹ nhàng', strokeCount: 12, strokeSteps: ['Bộ 車 trái.', 'Chữ 圣 phải.'], memoryTip: 'Trái nghĩa với 重.' },
+      { char: '正', hanViet: 'CHÍNH', meaning: 'Đúng', group: 'concepts', radical: '止 (Chỉ)', onyomi: 'セイ', kunyomi: 'ただ-しい', word: '正しい', reading: 'tadashii', meaningEx: 'Đúng đắn', strokeCount: 5, strokeSteps: ['Ngang trên.', 'Chữ 止 dưới.'], memoryTip: 'Dùng trong 正解.' },
+      { char: '楽', hanViet: 'LẠC', meaning: 'Vui vẻ', group: 'concepts', radical: '木 (Mộc)', onyomi: 'ラク / ガク', kunyomi: 'たの-しい', word: '楽しい', reading: 'tanoshii', meaningEx: 'Vui vẻ', strokeCount: 13, strokeSteps: ['白 giữa 2 cặp chấm.', 'Chữ 木 dưới.'], memoryTip: 'Gặp trong 音楽, 楽しい.' },
+    ];
+
+    const SCRIPT_META = {
+      hiragana: {
+        name: 'Hiragana', logoChar: 'あ', testChar: 'あ', data: HIRAGANA_DATA,
+        groups: [
+          { key: 'all', label: 'Tất cả (104)', short: 'Tất cả' },
+          { key: 'seion', label: 'Cơ bản (46)', short: 'Cơ bản' },
+          { key: 'dakuon', label: 'Âm đục (20)', short: 'Âm đục' },
+          { key: 'handakuon', label: 'Âm bán đục (5)', short: 'Âm bán đục' },
+          { key: 'yoon', label: 'Âm ghép (33)', short: 'Âm ghép' },
+        ],
+        guides: {
+          seion: { title: 'Hiragana • Âm cơ bản (Seion)', badge: '46 chữ', theme: 'theme-indigo', desc: 'Nhóm chữ nền tảng mềm mại của tiếng Nhật. Viết từ trên xuống dưới, trái sang phải.' },
+          dakuon: { title: 'Hiragana • Âm đục (Dakuon - ゛)', badge: '20 chữ', theme: 'theme-amber', desc: 'Thêm dấu ten-ten (゛) ở góc trên bên phải chữ cơ bản (vd: か → が).' },
+          handakuon: { title: 'Hiragana • Âm bán đục (Handakuon - ゜)', badge: '5 chữ', theme: 'theme-sakura', desc: 'Chỉ áp dụng cho hàng は (ぱ・ぴ・ぷ・ぺ・ぽ). Thêm vòng tròn nhỏ (゜) góc trên phải.' },
+          yoon: { title: 'Hiragana • Âm ghép (Yoon - ゃ・ゅ・ょ)', badge: '33 chữ', theme: 'theme-emerald', desc: 'Ghép chữ cột i với chữ nhỏ ゃ/ゅ/ょ (~75% kích thước). Đọc liền mạch thành 1 âm tiết.' },
+        },
+      },
+      katakana: {
+        name: 'Katakana', logoChar: 'ア', testChar: 'ア', data: KATAKANA_DATA,
+        groups: [
+          { key: 'all', label: 'Tất cả (104)', short: 'Tất cả' },
+          { key: 'seion', label: 'Cơ bản (46)', short: 'Cơ bản' },
+          { key: 'dakuon', label: 'Âm đục (20)', short: 'Âm đục' },
+          { key: 'handakuon', label: 'Âm bán đục (5)', short: 'Âm bán đục' },
+          { key: 'yoon', label: 'Âm ghép (33)', short: 'Âm ghép' },
+        ],
+        guides: {
+          seion: { title: 'Katakana • Âm cơ bản (Seion)', badge: '46 chữ', theme: 'theme-indigo', desc: 'Dùng cho từ mượn nước ngoài & tên riêng. Kéo dài âm bằng gạch ngang ー. Chú ý phân biệt: シ/ツ, ソ/ン, ク/ワ.' },
+          dakuon: { title: 'Katakana • Âm đục (Dakuon - ゛)', badge: '20 chữ', theme: 'theme-amber', desc: 'Thêm dấu ten-ten (゛) vào góc trên bên phải chữ Katakana cơ bản.' },
+          handakuon: { title: 'Katakana • Âm bán đục (Handakuon - ゜)', badge: '5 chữ', theme: 'theme-sakura', desc: 'Thêm vòng tròn nhỏ (゜) vào hàng ハ (パ・ピ・プ・ペ・ポ).' },
+          yoon: { title: 'Katakana • Âm ghép (Yoon - ャ・ュ・ョ)', badge: '33 chữ', theme: 'theme-emerald', desc: 'Ghép chữ chính cột i với ャ/ュ/ョ nhỏ ở góc dưới bên phải.' },
+        },
+      },
+      kanji_n5: {
+        name: 'Kanji N5', logoChar: '漢', testChar: '日', data: KANJI_N5_DATA,
+        groups: [
+          { key: 'all', label: 'Tất cả (50)', short: 'Tất cả' },
+          { key: 'numbers', label: 'Số đếm (12)', short: 'Số đếm' },
+          { key: 'nature', label: 'Thời gian & Thiên nhiên (12)', short: 'Thời gian & Thiên nhiên' },
+          { key: 'people', label: 'Con người & Cơ thể (11)', short: 'Con người & Cơ thể' },
+          { key: 'places', label: 'Phương hướng & Cơ bản (10)', short: 'Phương hướng & Cơ bản' },
+          { key: 'verbs_n5', label: 'Động từ & Tính từ (5)', short: 'Động từ & Tính từ' },
+        ],
+        guides: {
+          numbers: { title: 'Kanji N5 • Số đếm', badge: '12 chữ', theme: 'theme-sky', desc: '12 chữ Kanji số đếm cơ bản nhất từ 一 (1) → 千 (1000).' },
+          nature: { title: 'Kanji N5 • Thời gian & Thiên nhiên', badge: '12 chữ', theme: 'theme-emerald', desc: '7 chữ tạo nên các thứ trong tuần: 日・月・火・水・木・金・土.' },
+          people: { title: 'Kanji N5 • Con người & Cơ thể', badge: '11 chữ', theme: 'theme-sakura', desc: 'Nhớ nhanh bằng âm Hán Việt và bộ thủ trực quan.' },
+          places: { title: 'Kanji N5 • Phương hướng & Cơ bản', badge: '10 chữ', theme: 'theme-violet', desc: 'Các chữ định hướng và địa điểm thiết yếu JLPT N5.' },
+          verbs_n5: { title: 'Kanji N5 • Động từ & Tính từ', badge: '5 chữ', theme: 'theme-amber', desc: '5 động/tính từ tần suất cao: 大・小・行・見・食.' },
+        },
+      },
+      kanji_n4: {
+        name: 'Kanji N4', logoChar: '語', testChar: '会', data: KANJI_N4_DATA,
+        groups: [
+          { key: 'all', label: 'Tất cả (40)', short: 'Tất cả' },
+          { key: 'work', label: 'Học tập & Công việc (10)', short: 'Học tập & Công việc' },
+          { key: 'society', label: 'Di chuyển & Xã hội (10)', short: 'Di chuyển & Xã hội' },
+          { key: 'weather', label: 'Tự nhiên & Thời tiết (10)', short: 'Tự nhiên & Thời tiết' },
+          { key: 'concepts', label: 'Tính chất & Hoạt động (10)', short: 'Tính chất & Hoạt động' },
+        ],
+        guides: {
+          work: { title: 'Kanji N4 • Học tập & Công việc', badge: '10 chữ', theme: 'theme-indigo', desc: 'Các chữ thường xuyên xuất hiện trong học tập, công sở và JLPT N4.' },
+          society: { title: 'Kanji N4 • Di chuyển & Xã hội', badge: '10 chữ', theme: 'theme-emerald', desc: 'Từ vựng đời sống: gia đình, du lịch, bệnh viện, ngân hàng, nấu ăn.' },
+          weather: { title: 'Kanji N4 • Tự nhiên & Thời tiết', badge: '10 chữ', theme: 'theme-sky', desc: '4 mùa (春・夏・秋・冬) và các hiện tượng thời tiết.' },
+          concepts: { title: 'Kanji N4 • Tính chất & Hoạt động', badge: '10 chữ', theme: 'theme-violet', desc: 'Các cặp tính từ trái nghĩa quan trọng: 新/古, 強/弱, 重/軽.' },
+        },
+      },
+    };
+
+    const STORAGE_KEYS = {
+      progress: 'hm_progress_v4',
+      audio: 'hm_audio_source',
+      speed: 'hm_audio_speed',
+      strokeSpeed: 'hiragana_stroke_speed',
+      script: 'hm_selected_script',
+      quizGroup: 'hm_quiz_group',
+      quizDiff: 'hm_quiz_diff',
+      timer: 'hm_quiz_timer',
+      autoAdvance: 'hm_auto_advance',
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    // =========================================================================
+    // 2. SINGLE-DEFINITION CORE HELPERS (NO DUPLICATES)
+    // =========================================================================
+    let activeScript = 'hiragana';
+
+    function isKanjiScript(scriptKey = activeScript) {
+      return scriptKey === 'kanji_n5' || scriptKey === 'kanji_n4';
+    }
+
+    function getActiveMeta() {
+      return SCRIPT_META[activeScript] || SCRIPT_META.hiragana;
+    }
+
+    function getGroupLabel(scriptKey, groupKey) {
+      const meta = SCRIPT_META[scriptKey] || SCRIPT_META.hiragana;
+      const found = meta.groups.find((g) => g.key === groupKey);
+      return found ? found.short : groupKey;
+    }
+
+    function filterByGroup(scriptKey, groupKey) {
+      const data = SCRIPT_META[scriptKey].data;
+      return groupKey === 'all' ? [...data] : data.filter((x) => x.group === groupKey);
+    }
+
+    function progressKey(scriptKey, char) {
+      return `${scriptKey}:${char}`;
+    }
+
+    function getDisplayLabel(item, scriptKey = activeScript) {
+      return isKanjiScript(scriptKey) ? `${item.hanViet} (${item.meaning})` : item.romaji;
+    }
+
+    function getSpeakText(item, scriptKey = activeScript) {
+      return isKanjiScript(scriptKey) ? item.word : item.char;
+    }
+
+    function shuffleArray(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function showToast(msg, icon = '🌸', retryFn = null) {
+      const toast = $('toast');
+      $('toast-icon').textContent = icon;
+      $('toast-text').textContent = msg;
+      const slot = $('toast-action-slot');
+      slot.innerHTML = '';
+      if (typeof retryFn === 'function') {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = 'Thử lại';
+        btn.className = 'pill pill-rose';
+        btn.style.cursor = 'pointer';
+        btn.onclick = () => {
+          toast.classList.add('hidden');
+          retryFn();
+        };
+        slot.appendChild(btn);
+      }
+      toast.classList.remove('hidden');
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => toast.classList.add('hidden'), retryFn ? 5000 : 2800);
+    }
+
+    // =========================================================================
+    // 3. MOBILE-SAFE AUDIO PLAYER (REUSABLE HTMLAudioElement + SPEECH FALLBACK)
+    // =========================================================================
+    const PRONUNCIATION_MAP = {
+      'は': 'はぁ', 'へ': 'へぇ', 'を': 'お', 'ぢ': 'じ', 'づ': 'ず', 'ゐ': 'い', 'ゑ': 'え',
+      'ハ': 'はぁ', 'ヘ': 'へぇ', 'ヲ': 'お', 'ヂ': 'じ', 'ヅ': 'ず',
+    };
+    const NATIVE_JA_PRIORITY = ['kyoko', 'o-ren', 'otoya', 'haruka', 'ayumi', 'ichiro', 'google 日本語', 'google japanese'];
+
+    const AudioPlayer = {
+      source: 'auto',
+      speed: 1.0,
+      sharedAudio: null,
+      audioCtx: null,
+      unlocked: false,
+      cachedJaVoice: null,
+
+      cleanTextForSpeech(raw) {
+        if (!raw) return '';
+        return String(raw)
+          .replace(/（[^）]*）/g, '')
+          .replace(/\([^)]*\)/g, '')
+          .replace(/[→～~・・「」『』\/]/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+      },
+
+      normalize(text) {
+        if (!text) return '';
+        const cleaned = this.cleanTextForSpeech(text);
+        return PRONUNCIATION_MAP[cleaned] || cleaned;
+      },
+
+      getSharedAudio() {
+        if (!this.sharedAudio) {
+          const a = new Audio();
+          a.preload = 'auto';
+          a.playsInline = true;
+          a.setAttribute('playsinline', '');
+          a.setAttribute('webkit-playsinline', '');
+          a.referrerPolicy = 'no-referrer';
+          // Strictly NO crossOrigin for Google TTS compatibility
+          this.sharedAudio = a;
+        }
+        return this.sharedAudio;
+      },
+
+      refreshVoiceCache() {
+        if (!('speechSynthesis' in window)) return;
+        const voices = window.speechSynthesis.getVoices() || [];
+        if (!voices.length) return;
+        const jaVoices = voices.filter((v) => v.lang && v.lang.toLowerCase().startsWith('ja'));
+        let best = null;
+        for (const kw of NATIVE_JA_PRIORITY) {
+          best = jaVoices.find((v) => v.name && v.name.toLowerCase().includes(kw));
+          if (best) break;
+        }
+        this.cachedJaVoice = best || jaVoices.find((v) => v.lang.toLowerCase() === 'ja-jp') || jaVoices[0] || null;
+      },
+
+      unlock() {
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx && !this.audioCtx) this.audioCtx = new Ctx();
+          if (this.audioCtx) {
+            if (this.audioCtx.state === 'suspended') this.audioCtx.resume().catch(() => {});
+            const buf = this.audioCtx.createBuffer(1, 1, 22050);
+            const src = this.audioCtx.createBufferSource();
+            src.buffer = buf;
+            src.connect(this.audioCtx.destination);
+            src.start(0);
+          }
+        } catch (e) {}
+        if (!this.unlocked) {
+          this.unlocked = true;
+          try { const a = this.getSharedAudio(); if (!a.src) a.load(); } catch (e) {}
+        }
+      },
+
+      init() {
+        try {
+          const s = localStorage.getItem(STORAGE_KEYS.audio);
+          if (s && ['auto', 'google', 'speech'].includes(s)) {
+            this.source = s;
+            $('audio-source-select').value = s;
+          }
+          const sp = parseFloat(localStorage.getItem(STORAGE_KEYS.speed));
+          if (sp === 0.75 || sp === 1.0) this.speed = sp;
+        } catch (e) {}
+        this.updateSpeedUI();
+        this.getSharedAudio();
+        const onFirst = () => {
+          this.unlock();
+          window.removeEventListener('touchstart', onFirst);
+          window.removeEventListener('click', onFirst);
+        };
+        window.addEventListener('touchstart', onFirst, { passive: true });
+        window.addEventListener('click', onFirst, { passive: true });
+        if ('speechSynthesis' in window) {
+          this.refreshVoiceCache();
+          window.speechSynthesis.onvoiceschanged = () => this.refreshVoiceCache();
+        }
+      },
+
+      updateSpeedUI() {
+        $('audio-speed-label').textContent = this.speed === 0.75 ? '🐢 0.75x' : '1.0x';
+        $('audio-speed-btn').classList.toggle('slow', this.speed === 0.75);
+      },
+
+      toggleSpeed() {
+        this.speed = this.speed === 1.0 ? 0.75 : 1.0;
+        try { localStorage.setItem(STORAGE_KEYS.speed, String(this.speed)); } catch (e) {}
+        this.updateSpeedUI();
+        showToast(this.speed === 0.75 ? 'Tốc độ đọc: Chậm (0.75x)' : 'Tốc độ đọc: Chuẩn (1.0x)', this.speed === 0.75 ? '🐢' : '🔊');
+      },
+
+      stopAll() {
+        if (this.sharedAudio) {
+          try {
+            this.sharedAudio.pause();
+            this.sharedAudio.onplay = null;
+            this.sharedAudio.onended = null;
+            this.sharedAudio.onerror = null;
+          } catch (e) {}
+        }
+        if ('speechSynthesis' in window) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
+        document.querySelectorAll('.is-speaking').forEach((el) => el.classList.remove('is-speaking'));
+      },
+
+      playGoogleTTS(text, rate, triggerEl) {
+        return new Promise((resolve, reject) => {
+          const spoken = this.normalize(text);
+          const ttsspeed = rate < 0.85 ? '0.24' : '1';
+          const url = `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ja&ttsspeed=${ttsspeed}&q=${encodeURIComponent(spoken)}`;
+          const audio = this.getSharedAudio();
+          audio.src = url;
+          audio.playbackRate = rate < 0.85 ? 0.9 : 1.0;
+
+          let settled = false;
+          const timer = setTimeout(() => {
+            if (!settled) {
+              settled = true;
+              try { audio.pause(); } catch (e) {}
+              if (triggerEl) triggerEl.classList.remove('is-speaking');
+              reject(new Error('timeout'));
+            }
+          }, 5000);
+
+          audio.onplay = () => { if (triggerEl) triggerEl.classList.add('is-speaking'); };
+          audio.onended = () => {
+            clearTimeout(timer);
+            if (triggerEl) triggerEl.classList.remove('is-speaking');
+            if (!settled) { settled = true; resolve('Google TTS (ja)'); }
+          };
+          audio.onerror = () => {
+            clearTimeout(timer);
+            if (triggerEl) triggerEl.classList.remove('is-speaking');
+            if (!settled) { settled = true; reject(new Error('error')); }
+          };
+
+          const p = audio.play();
+          if (p && typeof p.catch === 'function') {
+            p.catch((err) => {
+              clearTimeout(timer);
+              if (triggerEl) triggerEl.classList.remove('is-speaking');
+              if (!settled) { settled = true; reject(err); }
+            });
+          }
+        });
+      },
+
+      playSpeechAPI(text, rate, triggerEl) {
+        return new Promise((resolve, reject) => {
+          if (!('speechSynthesis' in window)) { reject(new Error('unavailable')); return; }
+          let settled = false;
+          let timer = null;
+          try {
+            if (!this.cachedJaVoice) this.refreshVoiceCache();
+            if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+            window.speechSynthesis.cancel();
+            const utter = new SpeechSynthesisUtterance(this.normalize(text));
+            window._activeUtterance = utter;
+            utter.lang = 'ja-JP';
+            utter.rate = rate;
+            utter.pitch = 1.0;
+            utter.volume = 1.0;
+            if (this.cachedJaVoice) utter.voice = this.cachedJaVoice;
+            const voiceName = utter.voice ? utter.voice.name : 'ja-JP';
+
+            timer = setTimeout(() => {
+              if (!settled) {
+                settled = true;
+                if (triggerEl) triggerEl.classList.remove('is-speaking');
+                window._activeUtterance = null;
+                reject(new Error('timeout'));
+              }
+            }, 4500);
+
+            utter.onstart = () => { if (triggerEl) triggerEl.classList.add('is-speaking'); };
+            utter.onend = () => {
+              clearTimeout(timer);
+              if (triggerEl) triggerEl.classList.remove('is-speaking');
+              window._activeUtterance = null;
+              if (!settled) { settled = true; resolve(`Speech API (${voiceName})`); }
+            };
+            utter.onerror = (err) => {
+              clearTimeout(timer);
+              if (triggerEl) triggerEl.classList.remove('is-speaking');
+              window._activeUtterance = null;
+              if (!settled) { settled = true; reject(err); }
+            };
+            window.speechSynthesis.speak(utter);
+          } catch (err) {
+            if (timer) clearTimeout(timer);
+            if (!settled) { settled = true; reject(err); }
+          }
+        });
+      },
+
+      async speak(text, rateOverride = null, triggerEl = null, showSuccessToast = false) {
+        const cleaned = this.cleanTextForSpeech(text);
+        if (!cleaned) return false;
+        const rate = rateOverride !== null ? rateOverride : this.speed;
+        this.unlock();
+        this.stopAll();
+        const retry = () => this.speak(cleaned, rate, triggerEl, showSuccessToast);
+
+        if (this.source === 'google') {
+          try {
+            const label = await this.playGoogleTTS(cleaned, rate, triggerEl);
+            if (showSuccessToast) showToast(`Đã phát "${cleaned}" • ${label}`, '🔊');
+            return true;
+          } catch (e) {
+            showToast('Không thể phát qua Google TTS.', '🔇', retry);
+            return false;
+          }
+        }
+        if (this.source === 'speech') {
+          try {
+            const label = await this.playSpeechAPI(cleaned, rate, triggerEl);
+            if (showSuccessToast) showToast(`Đã phát "${cleaned}" • ${label}`, '🔊');
+            return true;
+          } catch (e) {
+            showToast('Không thể phát qua Web Speech API.', '🔇', retry);
+            return false;
+          }
+        }
+        // Auto mode: Google TTS -> Web Speech API seamlessly
+        try {
+          const label = await this.playGoogleTTS(cleaned, rate, triggerEl);
+          if (showSuccessToast) showToast(`Đã phát "${cleaned}" • ${label}`, '🔊');
+          return true;
+        } catch (err1) {
+          try {
+            const label = await this.playSpeechAPI(cleaned, rate, triggerEl);
+            if (showSuccessToast) showToast(`Đã phát "${cleaned}" • ${label}`, '🔊');
+            return true;
+          } catch (err2) {
+            showToast('Thiết bị đang chặn phát âm thanh.', '🔇', retry);
+            return false;
+          }
+        }
+      },
+    };
+
+    // =========================================================================
+    // 4. PROGRESS & SCRIPT SWITCHER
+    // =========================================================================
+    let masteredSet = new Set();
+    let chartFilter = 'all';
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.progress);
+        if (raw) {
+          const arr = JSON.parse(raw);
+          if (Array.isArray(arr)) masteredSet = new Set(arr);
+        }
+        const savedScript = localStorage.getItem(STORAGE_KEYS.script);
+        if (savedScript && SCRIPT_META[savedScript]) activeScript = savedScript;
+      } catch (e) {}
+      syncScriptButtons();
+      updateProgressUI();
+    }
+
+    function saveProgress() {
+      try { localStorage.setItem(STORAGE_KEYS.progress, JSON.stringify(Array.from(masteredSet))); } catch (e) {}
+      updateProgressUI();
+    }
+
+    function isItemMastered(scriptKey, char) {
+      return masteredSet.has(progressKey(scriptKey, char));
+    }
+
+    function toggleMastered(scriptKey, char) {
+      const k = progressKey(scriptKey, char);
+      if (masteredSet.has(k)) {
+        masteredSet.delete(k);
+        showToast(`Đã bỏ đánh dấu "${char}"`, 'ℹ️');
+      } else {
+        masteredSet.add(k);
+        showToast(`Đã thuộc chữ "${char}"!`, '🌸');
+      }
+      saveProgress();
+      renderChart();
+      if (activeModalItem && activeModalItem.char === char && activeModalScript === scriptKey) updateModalMasteredBtn();
+      renderFlashcard();
+    }
+
+    function updateProgressUI() {
+      const meta = getActiveMeta();
+      const total = meta.data.length;
+      const done = meta.data.filter((x) => isItemMastered(activeScript, x.char)).length;
+      $('header-logo-char').textContent = meta.logoChar;
+      $('test-audio-label').textContent = `Test ${meta.testChar}`;
+      $('progress-script-label').textContent = `Tiến độ ${meta.name}`;
+      $('mastered-count').textContent = done;
+      $('mastered-total').textContent = total;
+      $('mastered-progress-bar').style.width = `${total ? Math.round((done / total) * 100) : 0}%`;
+    }
+
+    function syncScriptButtons() {
+      document.querySelectorAll('.script-btn[data-script]').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.script === activeScript);
+      });
+    }
+
+    function switchScript(scriptKey) {
+      if (!SCRIPT_META[scriptKey]) return;
+      activeScript = scriptKey;
+      try { localStorage.setItem(STORAGE_KEYS.script, scriptKey); } catch (e) {}
+      chartFilter = 'all';
+      AudioPlayer.stopAll();
+      clearQuizTimers();
+      syncScriptButtons();
+      $('quiz-playing').classList.add('hidden');
+      $('quiz-summary').classList.add('hidden');
+      $('quiz-setup').classList.remove('hidden');
+      updateProgressUI();
+      renderChartFilterBar();
+      renderChart();
+      populateGroupSelects();
+      rebuildFlashcardDeck(false);
+    }
+
+    function populateGroupSelects() {
+      const meta = getActiveMeta();
+      const html = meta.groups.map((g) => `<option value="${g.key}">${g.label}</option>`).join('');
+      $('fc-group-select').innerHTML = html;
+      $('quiz-group').innerHTML = html;
+      try {
+        const savedG = localStorage.getItem(STORAGE_KEYS.quizGroup);
+        if (savedG && meta.groups.some((g) => g.key === savedG)) $('quiz-group').value = savedG;
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 5. TAB 1: CHART
+    // =========================================================================
+    function renderChartFilterBar() {
+      const meta = getActiveMeta();
+      $('chart-filter-bar').innerHTML = meta.groups.map((g) =>
+        `<button data-group="${g.key}" type="button" class="chip-btn ${g.key === chartFilter ? 'active' : ''}">${g.label}</button>`
+      ).join('');
+      $('chart-filter-bar').querySelectorAll('.chip-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          chartFilter = btn.dataset.group;
+          renderChartFilterBar();
+          renderChart();
+        });
+      });
+    }
+
+    function renderChart() {
+      const meta = getActiveMeta();
+      const isKanji = isKanjiScript(activeScript);
+      const groupKeys = chartFilter === 'all' ? meta.groups.filter((g) => g.key !== 'all').map((g) => g.key) : [chartFilter];
+      $('chart-container').innerHTML = groupKeys.map((gKey) => {
+        const items = meta.data.filter((x) => x.group === gKey);
+        const guide = meta.guides[gKey];
+        const gridCls = isKanji ? 'char-grid-kanji' : gKey === 'yoon' ? 'char-grid-yoon' : 'char-grid-kana';
+        return `
+          <div>
+            <div class="guide-banner ${guide.theme}">
+              <div class="guide-banner-top">
+                <h2>${guide.title}</h2>
+                <span class="guide-badge">${guide.badge}</span>
+              </div>
+              <p>${guide.desc}</p>
+            </div>
+            <div class="${gridCls}">
+              ${items.map((item) => {
+                const done = isItemMastered(activeScript, item.char);
+                if (isKanji) {
+                  return `<button type="button" data-char="${item.char}" class="char-cell ${done ? 'mastered' : ''}">
+                    ${done ? '<span class="mastered-dot"></span>' : ''}
+                    <div class="cell-char kanji font-jp">${item.char}</div>
+                    <div class="cell-hv">${item.hanViet}</div>
+                    <div class="cell-meaning">${item.meaning}</div>
+                  </button>`;
+                }
+                return `<button type="button" data-char="${item.char}" class="char-cell ${done ? 'mastered' : ''}">
+                  ${done ? '<span class="mastered-dot"></span>' : ''}
+                  <div class="cell-char ${gKey === 'yoon' ? 'yoon' : ''} font-jp">${item.char}</div>
+                  <div class="cell-romaji">${item.romaji}</div>
+                </button>`;
+              }).join('')}
+            </div>
+          </div>`;
+      }).join('');
+      $('chart-container').querySelectorAll('.char-cell').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          AudioPlayer.unlock();
+          const item = meta.data.find((x) => x.char === btn.dataset.char);
+          if (item) openCharModal(activeScript, item);
+        });
+      });
+    }
+
+    // =========================================================================
+    // 6. WRITING MODAL & SMART CANVAS (SINGLE DEFINITIONS)
+    // =========================================================================
+    const HIRAGANA_STROKE_PATHS = {
+      'あ': ['M 52 58 L 146 52', 'M 102 26 Q 94 98 92 162', 'M 134 78 Q 116 146 66 154 Q 44 150 56 122 Q 78 88 128 90 Q 162 96 156 134 Q 146 164 114 168'],
+      'い': ['M 52 44 Q 46 106 60 150 Q 68 162 82 142', 'M 138 56 Q 152 94 150 132'],
+      'う': ['M 76 34 Q 104 42 122 50', 'M 58 88 Q 108 62 138 92 Q 152 136 92 168'],
+      'え': ['M 78 30 Q 106 38 122 46', 'M 52 72 L 138 66 Q 92 114 48 158', 'M 98 106 Q 118 118 124 148 Q 134 158 158 148'],
+      'お': ['M 44 62 L 122 54', 'M 86 28 L 84 150 Q 82 166 56 150 Q 42 126 78 102 Q 132 76 154 116 Q 158 156 122 164', 'M 138 46 Q 150 56 160 66'],
+      'か': ['M 40 76 Q 94 64 112 80 Q 116 122 96 158 L 82 146', 'M 86 30 Q 74 96 42 152', 'M 136 58 Q 154 84 162 112'],
+      'き': ['M 48 56 L 146 46', 'M 44 92 L 152 80', 'M 84 26 Q 98 68 124 116', 'M 66 132 Q 76 162 132 160'],
+      'く': ['M 122 30 L 66 100 L 134 168'],
+      'け': ['M 52 38 Q 42 100 50 156 L 64 136', 'M 92 74 L 154 66', 'M 128 32 Q 134 110 100 166'],
+      'こ': ['M 58 54 Q 104 48 142 58 L 128 70', 'M 54 128 Q 76 154 148 144'],
+      'さ': ['M 44 66 L 152 52', 'M 82 28 Q 98 72 130 116', 'M 62 134 Q 78 164 134 156'],
+      'し': ['M 76 32 Q 66 112 78 148 Q 106 172 148 126'],
+      'す': ['M 42 58 L 156 50', 'M 114 26 L 114 112 Q 104 138 82 126 Q 68 106 88 94 Q 112 86 116 114 Q 114 152 78 168'],
+      'せ': ['M 36 82 L 164 68', 'M 124 34 L 122 108 L 108 98', 'M 68 42 Q 62 110 72 142 Q 100 158 148 144'],
+      'そ': ['M 60 40 L 132 34 L 54 88 L 144 82 Q 86 108 92 146 Q 112 168 148 158'],
+      'た': ['M 46 66 L 116 58', 'M 78 30 L 60 154', 'M 110 88 L 152 84', 'M 106 132 Q 124 152 158 144'],
+      'ち': ['M 46 60 L 148 50', 'M 88 28 Q 72 90 66 112 Q 118 82 146 112 Q 154 148 92 168'],
+      'つ': ['M 38 78 Q 122 42 156 90 Q 158 136 92 156'],
+      'て': ['M 42 56 L 154 44 Q 90 92 94 136 Q 106 164 146 158'],
+      'と': ['M 72 30 Q 84 62 96 86', 'M 146 62 Q 70 96 64 132 Q 72 164 148 154'],
+      'な': ['M 44 60 L 112 54', 'M 78 28 L 54 132', 'M 134 46 L 158 64', 'M 122 86 L 122 144 Q 106 162 84 146 Q 82 126 114 128 Q 144 134 156 150'],
+      'に': ['M 50 38 Q 42 100 50 154', 'M 94 64 L 146 58', 'M 90 128 Q 112 152 154 144'],
+      'ぬ': ['M 58 56 Q 66 112 88 146', 'M 118 42 Q 92 132 54 148 Q 36 138 56 106 Q 94 66 144 82 Q 166 116 142 150 Q 116 160 112 136 Q 120 118 156 144'],
+      'ね': ['M 58 30 L 56 164', 'M 36 72 L 82 64 L 38 134 Q 102 68 142 74 Q 152 122 122 154 Q 100 156 104 132 Q 124 118 158 144'],
+      'の': ['M 102 52 Q 86 128 56 144 Q 36 128 58 84 Q 98 38 146 68 Q 164 116 126 160'],
+      'は': ['M 50 38 Q 42 100 50 156', 'M 92 66 L 152 60', 'M 126 32 L 126 142 Q 108 164 86 146 Q 84 124 118 126 Q 146 132 160 148'],
+      'ひ': ['M 44 62 L 84 54 Q 54 126 88 154 Q 134 156 146 86 Q 148 118 162 136'],
+      'ふ': ['M 88 30 L 112 46', 'M 94 68 Q 126 118 96 154', 'M 54 112 L 42 136', 'M 136 106 L 158 132'],
+      'へ': ['M 36 108 L 80 68 Q 118 106 166 136'],
+      'ほ': ['M 48 38 Q 42 100 50 156', 'M 92 56 L 152 50', 'M 92 90 L 152 84', 'M 126 56 L 126 142 Q 108 162 86 146 Q 86 126 118 128 Q 148 132 160 148'],
+      'ま': ['M 52 58 L 146 52', 'M 56 94 L 142 88', 'M 106 30 L 106 144 Q 88 164 66 146 Q 66 124 102 128 Q 138 132 156 148'],
+      'み': ['M 58 50 L 114 44 L 68 136 Q 48 148 48 128 Q 68 96 158 116', 'M 142 74 Q 136 124 118 164'],
+      'む': ['M 48 60 L 116 54', 'M 86 30 L 84 128 Q 64 146 58 124 Q 68 106 86 114 L 88 152 Q 112 168 148 146', 'M 136 62 L 158 84'],
+      'め': ['M 58 54 Q 68 114 92 146', 'M 122 38 Q 92 134 52 148 Q 36 134 62 96 Q 108 58 148 86 Q 162 126 124 160'],
+      'も': ['M 94 30 Q 74 114 82 148 Q 106 170 142 136', 'M 50 68 L 132 62', 'M 48 106 L 134 98'],
+      'や': ['M 42 88 Q 124 44 156 84 Q 152 114 122 118', 'M 102 32 L 122 52', 'M 66 48 L 106 164'],
+      'ゆ': ['M 54 44 Q 44 108 56 152 Q 86 92 136 88 Q 160 118 122 152 Q 92 156 82 144', 'M 108 32 Q 108 112 96 168'],
+      'よ': ['M 108 66 L 152 62', 'M 106 32 L 106 144 Q 88 164 62 146 Q 62 124 98 128 Q 136 132 156 150'],
+      'ら': ['M 82 32 L 116 46', 'M 66 64 L 62 112 Q 124 76 148 112 Q 150 150 92 168'],
+      'り': ['M 66 36 Q 58 84 68 116 L 82 96', 'M 128 32 Q 140 108 102 168'],
+      'る': ['M 62 42 L 132 36 L 54 114 Q 124 74 152 112 Q 154 154 96 162 Q 72 156 80 138 Q 100 128 118 152'],
+      'れ': ['M 62 32 L 60 164', 'M 38 74 L 84 64 L 40 136 Q 104 68 138 76 Q 134 128 140 152 Q 152 160 164 140'],
+      'ろ': ['M 60 44 L 132 38 L 54 116 Q 124 74 152 114 Q 152 152 94 168'],
+      'わ': ['M 62 32 L 60 164', 'M 38 74 L 84 64 L 40 134 Q 108 62 148 82 Q 162 126 118 164'],
+      'を': ['M 50 56 L 146 48', 'M 98 28 Q 84 72 62 106 Q 92 84 114 100 L 114 128', 'M 148 84 Q 72 112 72 144 Q 90 166 146 156'],
+      'ん': ['M 102 34 L 48 152 Q 86 88 108 98 Q 116 144 134 156 Q 152 158 162 124'],
+    };
+
+    const KATAKANA_STROKE_TIPS = {
+      'シ': { steps: ['Chấm ngắn 1 góc trên trái (hơi nằm ngang).', 'Chấm ngắn 2 thấp hơn (hơi nằm ngang).', 'Hất dài từ dưới trái vút lên trên phải.'], tip: 'Phân biệt シ (shi) vs ツ (tsu): Các chấm của シ nằm ngang và nét hất đi từ DƯỚI LÊN.' },
+      'ツ': { steps: ['Chấm ngắn 1 từ trên xuống trái.', 'Chấm ngắn 2 bên cạnh từ trên xuống.', 'Phẩy dài từ trên phải quét xuống dưới trái.'], tip: 'Phân biệt ツ (tsu) vs シ (shi): Các chấm của ツ đứng dọc và nét phẩy đi từ TRÊN XUỐNG.' },
+      'ソ': { steps: ['Chấm ngắn góc trên trái (nghiêng xuống).', 'Phẩy dài từ trên phải quét xuống dưới trái.'], tip: 'Phân biệt ソ (so) vs ン (n): ソ có chấm đứng và nét dài đi từ TRÊN XUỐNG.' },
+      'ン': { steps: ['Chấm ngắn góc trên trái (nằm ngang).', 'Hất dài từ dưới trái vút lên trên phải.'], tip: 'Phân biệt ン (n) vs ソ (so): ン có chấm nằm ngang và nét dài hất từ DƯỚI LÊN.' },
+      'ク': { steps: ['Phẩy ngắn từ trên xuống trái.', 'Ngang ngắn rồi phẩy cong dài xuống trái.'], tip: 'Phân biệt ク (ku) vs ワ (wa): ク có đầu nhọn bên trái, còn ワ có nét dọc thẳng bên trái.' },
+      'ワ': { steps: ['Dọc ngắn bên trái.', 'Ngang từ đỉnh nét 1 rồi phẩy cong dài xuống trái.'], tip: 'Phân biệt ワ (wa) vs ウ (u): ワ không có dấu chấm ở đỉnh như ウ.' },
+    };
+
+    const KANA_PRONOUNCE_TIPS = {
+      'は': 'Khi đứng đầu/giữa từ đọc là "ha", nhưng khi làm trợ từ chủ đề đọc là "wa" (vd: わたしは → watashi wa).',
+      'へ': 'Khi đứng trong từ đọc là "he", nhưng khi làm trợ từ chỉ phương hướng đọc là "e" (vd: にほんへ → nihon e).',
+      'を': 'Trợ từ tân ngữ trực tiếp, luôn đọc là "o" (không phát âm âm "w").',
+      'ぢ': 'Phát âm gần giống じ (ji), thường xuất hiện trong từ ghép biến âm như はなぢ (hanaji).',
+      'づ': 'Phát âm gần giống ず (zu), thường xuất hiện trong từ ghép như つづく (tsuzuku).',
+      'ん': 'Đọc /m/ trước p, b, m (vd: さんぽ sampo); đọc /ng/ trước k, g (vd: ぎんこう ginkou).',
+    };
+
+    const DAKUON_BASE_MAP = {
+      'が': { base: 'か', mark: 'dakuten' }, 'ぎ': { base: 'き', mark: 'dakuten' }, 'ぐ': { base: 'く', mark: 'dakuten' }, 'げ': { base: 'け', mark: 'dakuten' }, 'ご': { base: 'こ', mark: 'dakuten' },
+      'ざ': { base: 'さ', mark: 'dakuten' }, 'じ': { base: 'し', mark: 'dakuten' }, 'ず': { base: 'す', mark: 'dakuten' }, 'ぜ': { base: 'せ', mark: 'dakuten' }, 'ぞ': { base: 'そ', mark: 'dakuten' },
+      'だ': { base: 'た', mark: 'dakuten' }, 'ぢ': { base: 'ち', mark: 'dakuten' }, 'づ': { base: 'つ', mark: 'dakuten' }, 'で': { base: 'て', mark: 'dakuten' }, 'ど': { base: 'と', mark: 'dakuten' },
+      'ば': { base: 'は', mark: 'dakuten' }, 'び': { base: 'ひ', mark: 'dakuten' }, 'ぶ': { base: 'ふ', mark: 'dakuten' }, 'べ': { base: 'へ', mark: 'dakuten' }, 'ぼ': { base: 'ほ', mark: 'dakuten' },
+      'ぱ': { base: 'は', mark: 'handakuten' }, 'ぴ': { base: 'ひ', mark: 'handakuten' }, 'ぷ': { base: 'ふ', mark: 'handakuten' }, 'ぺ': { base: 'へ', mark: 'handakuten' }, 'ぽ': { base: 'ほ', mark: 'handakuten' },
+      'ガ': { base: 'カ', mark: 'dakuten' }, 'ギ': { base: 'キ', mark: 'dakuten' }, 'グ': { base: 'ク', mark: 'dakuten' }, 'ゲ': { base: 'ケ', mark: 'dakuten' }, 'ゴ': { base: 'コ', mark: 'dakuten' },
+      'ザ': { base: 'サ', mark: 'dakuten' }, 'ジ': { base: 'シ', mark: 'dakuten' }, 'ズ': { base: 'ス', mark: 'dakuten' }, 'ゼ': { base: 'セ', mark: 'dakuten' }, 'ゾ': { base: 'ソ', mark: 'dakuten' },
+      'ダ': { base: 'タ', mark: 'dakuten' }, 'ヂ': { base: 'チ', mark: 'dakuten' }, 'ヅ': { base: 'ツ', mark: 'dakuten' }, 'デ': { base: 'テ', mark: 'dakuten' }, 'ド': { base: 'ト', mark: 'dakuten' },
+      'バ': { base: 'ハ', mark: 'dakuten' }, 'ビ': { base: 'ヒ', mark: 'dakuten' }, 'ブ': { base: 'フ', mark: 'dakuten' }, 'ベ': { base: 'ヘ', mark: 'dakuten' }, 'ボ': { base: 'ホ', mark: 'dakuten' },
+      'パ': { base: 'ハ', mark: 'handakuten' }, 'ピ': { base: 'ヒ', mark: 'handakuten' }, 'プ': { base: 'フ', mark: 'handakuten' }, 'ペ': { base: 'ヘ', mark: 'handakuten' }, 'ポ': { base: 'ホ', mark: 'handakuten' },
+    };
+    const SMALL_YOON = new Set(['ゃ', 'ゅ', 'ょ', 'ャ', 'ュ', 'ョ']);
+
+    function getStartPoint(d) {
+      const m = /M\s*([-\d.]+)[,\s]+([-\d.]+)/i.exec(d || '');
+      return m ? { x: parseFloat(m[1]), y: parseFloat(m[2]) } : { x: 100, y: 100 };
+    }
+
+    function getWritingGuide(scriptKey, item) {
+      const char = item.char;
+      if (isKanjiScript(scriptKey)) {
+        return {
+          strokeCountText: `${item.strokeCount} nét`,
+          steps: item.strokeSteps || ['Viết từ trên xuống dưới, từ trái sang phải.'],
+          tip: `💡 Bộ thủ: ${item.radical || '—'} • Mẹo nhớ: ${item.memoryTip || 'Luyện tập theo thứ tự nét.'}`,
+        };
+      }
+      if (scriptKey === 'katakana' && KATAKANA_STROKE_TIPS[char]) {
+        const kt = KATAKANA_STROKE_TIPS[char];
+        return {
+          strokeCountText: `${kt.steps.length} nét`,
+          steps: kt.steps,
+          tip: `⚠️ ${kt.tip}`,
+        };
+      }
+      if (DAKUON_BASE_MAP[char]) {
+        const info = DAKUON_BASE_MAP[char];
+        const basePaths = scriptKey === 'hiragana' ? HIRAGANA_STROKE_PATHS[info.base] : null;
+        const markName = info.mark === 'dakuten' ? 'dấu ten-ten (゛) — 2 nét ngắn song song' : 'vòng tròn nhỏ (゜) — 1 nét tròn';
+        const markCount = info.mark === 'dakuten' ? 2 : 1;
+        const steps = [
+          `Viết hoàn chỉnh chữ gốc "${info.base}" ở khung chính.`,
+          `Thêm ${markName} ở góc trên bên phải.`,
+        ];
+        const tip = KANA_PRONOUNCE_TIPS[char]
+          ? `💡 ${KANA_PRONOUNCE_TIPS[char]}`
+          : `💡 Phát âm chuẩn "${item.romaji}" — âm đục/bán đục tạo từ "${info.base}".`;
+        return {
+          strokeCountText: basePaths ? `${basePaths.length + markCount} nét` : `Chữ gốc + ${markCount} nét`,
+          steps,
+          tip,
+        };
+      }
+      if (char.length === 2 && SMALL_YOON.has(char[1])) {
+        return {
+          strokeCountText: 'Chữ ghép (2 ký tự)',
+          steps: [
+            `Viết chữ chính "${char[0]}" chiếm ~2/3 bên trái ô vuông.`,
+            `Viết chữ nhỏ "${char[1]}" (~75% kích thước) ở góc dưới bên phải.`,
+          ],
+          tip: `💡 Đọc liền mạch "${char}" thành 1 âm tiết duy nhất: "${item.romaji}".`,
+        };
+      }
+      if (scriptKey === 'hiragana' && HIRAGANA_STROKE_PATHS[char]) {
+        const paths = HIRAGANA_STROKE_PATHS[char];
+        const tip = KANA_PRONOUNCE_TIPS[char]
+          ? `💡 ${KANA_PRONOUNCE_TIPS[char]}`
+          : `💡 Phát âm chuẩn "${item.romaji}". Viết theo thứ tự số 1 → ${paths.length} trên khung.`;
+        return {
+          strokeCountText: `${paths.length} nét`,
+          steps: paths.map((_, i) => `Viết nét ${i + 1} bắt đầu từ chấm tròn đỏ số ${i + 1} theo mũi tên.`),
+          tip,
+        };
+      }
+      return {
+        strokeCountText: 'Theo mẫu',
+        steps: [
+          'Bắt đầu từ góc trên bên trái của ô vuông.',
+          'Ưu tiên nét ngang trước nét dọc, từ trên xuống dưới, trái sang phải.',
+        ],
+        tip: `💡 Phát âm chuẩn "${item.romaji}". Katakana nên viết nét dứt khoát và góc cạnh hơn Hiragana.`,
+      };
+    }
+
+    let activeModalItem = null;
+    let activeModalScript = 'hiragana';
+    let showGuideChar = true;
+    let showStrokeOverlay = true;
+    let isDrawing = false;
+    let strokeHistory = [];
+    let currentStroke = null;
+    let strokeAnimRaf = null;
+    let strokeAnimPlaying = false;
+    let currentStrokePaths = [];
+    let strokeAnimSpeed = 1.0;
+    const STROKE_SPEED_OPTIONS = [0.5, 1.0, 1.5];
+
+    function loadStrokeSpeed() {
+      try {
+        const raw = parseFloat(localStorage.getItem(STORAGE_KEYS.strokeSpeed));
+        if (STROKE_SPEED_OPTIONS.includes(raw)) strokeAnimSpeed = raw;
+      } catch (e) {}
+      updateStrokeSpeedUI();
+    }
+
+    function updateStrokeSpeedUI() {
+      const btn = $('stroke-speed-btn');
+      if (!btn) return;
+      if (strokeAnimSpeed === 0.5) {
+        btn.textContent = '🐢 0.5x';
+        btn.className = 'pill pill-amber';
+      } else if (strokeAnimSpeed === 1.5) {
+        btn.textContent = '⚡ 1.5x';
+        btn.className = 'pill pill-emerald';
+      } else {
+        btn.textContent = '1.0x';
+        btn.className = 'pill pill-brand';
+      }
+    }
+
+    function cycleStrokeSpeed() {
+      const idx = STROKE_SPEED_OPTIONS.indexOf(strokeAnimSpeed);
+      strokeAnimSpeed = STROKE_SPEED_OPTIONS[(idx + 1) % STROKE_SPEED_OPTIONS.length];
+      try { localStorage.setItem(STORAGE_KEYS.strokeSpeed, String(strokeAnimSpeed)); } catch (e) {}
+      updateStrokeSpeedUI();
+      const label = strokeAnimSpeed === 0.5 ? 'Chậm (0.5x)' : strokeAnimSpeed === 1.5 ? 'Nhanh (1.5x)' : 'Chuẩn (1.0x)';
+      showToast(`Tốc độ chạy nét mẫu: ${label}`, strokeAnimSpeed === 0.5 ? '🐢' : strokeAnimSpeed === 1.5 ? '⚡' : '✍️');
+    }
+
+    function stopStrokeAnimation() {
+      if (strokeAnimRaf) { cancelAnimationFrame(strokeAnimRaf); strokeAnimRaf = null; }
+      strokeAnimPlaying = false;
+      const btn = $('play-stroke-anim-btn');
+      if (btn) btn.textContent = '▶ Chạy nét mẫu';
+      const cursor = $('hand-guide-cursor');
+      if (cursor) cursor.classList.add('hidden');
+      const svg = $('stroke-overlay-svg');
+      if (svg) {
+        svg.querySelectorAll('.anim-stroke-path').forEach((p) => {
+          p.style.strokeDashoffset = '0';
+          p.setAttribute('stroke', '#e11d48');
+        });
+      }
+      document.querySelectorAll('.stroke-step-item.active').forEach((el) => el.classList.remove('active'));
+    }
+
+    function buildStrokeAnimPaths(scriptKey, item) {
+      if (!item) return [];
+      const char = item.char;
+      if (scriptKey === 'hiragana' && HIRAGANA_STROKE_PATHS[char]) {
+        return HIRAGANA_STROKE_PATHS[char].map((d) => ({ d, tf: '' }));
+      }
+      if (DAKUON_BASE_MAP[char]) {
+        const info = DAKUON_BASE_MAP[char];
+        const base = (scriptKey === 'hiragana' && HIRAGANA_STROKE_PATHS[info.base])
+          ? HIRAGANA_STROKE_PATHS[info.base].map((d) => ({ d, tf: 'translate(-10,6) scale(0.9)' }))
+          : [{ d: 'M 42 52 L 118 52', tf: '' }, { d: 'M 80 52 L 80 154', tf: '' }];
+        const mark = info.mark === 'dakuten'
+          ? [{ d: 'M 150 28 L 164 48', tf: '' }, { d: 'M 168 20 L 182 40', tf: '' }]
+          : [{ d: 'M 166 21 A 13 13 0 1 1 165.9 21', tf: '' }];
+        return [...base, ...mark];
+      }
+      if (char.length === 2 && SMALL_YOON.has(char[1])) {
+        return [
+          { d: 'M 34 52 L 78 52 L 56 146', tf: '' },
+          { d: 'M 122 104 L 168 104 L 144 150', tf: '' },
+        ];
+      }
+      // Fallback directional stroke cues for Katakana & Kanji N5/N4
+      return [
+        { d: 'M 38 56 L 162 56', tf: '' },
+        { d: 'M 100 32 L 100 166', tf: '' },
+        { d: 'M 46 144 L 154 144', tf: '' },
+      ];
+    }
+
+    function updateStepPill(current, total) {
+      const pill = $('stroke-step-pill');
+      if (pill) pill.textContent = total > 0 ? `Nét ${current}/${total}` : 'Nét 0/0';
+    }
+
+    function highlightStepItem(idx) {
+      document.querySelectorAll('.stroke-step-item').forEach((el, i) => {
+        el.classList.toggle('active', i === idx);
+      });
+    }
+
+    function playStrokeAnimation(singleIdx = null) {
+      stopStrokeAnimation();
+      if (!activeModalItem) return;
+      if (!showStrokeOverlay) {
+        showStrokeOverlay = true;
+        renderStrokeOverlay(activeModalScript, activeModalItem);
+      }
+      const svg = $('stroke-overlay-svg');
+      if (!svg) return;
+      svg.classList.remove('hidden');
+      svg.style.opacity = '1';
+      svg.style.display = 'block';
+
+      const rawPaths = Array.from(svg.querySelectorAll('.anim-stroke-path'));
+      const livePaths = rawPaths.map((el) => {
+        let len = 0;
+        try { len = el.getTotalLength(); } catch (e) { len = 120; }
+        if (!Number.isFinite(len) || len <= 0) len = 0;
+        return { el, len };
+      }).filter((item) => item.len > 0);
+      if (!livePaths.length) return;
+
+      const total = livePaths.length;
+      const startIdx = singleIdx !== null ? Math.max(0, Math.min(singleIdx, total - 1)) : 0;
+      const endIdx = singleIdx !== null ? startIdx : total - 1;
+
+      livePaths.forEach(({ el, len }, i) => {
+        el.style.strokeDasharray = `${len}`;
+        el.style.strokeDashoffset = i < startIdx ? '0' : `${len}`;
+        el.setAttribute('stroke', i < startIdx ? '#818cf8' : '#e11d48');
+      });
+
+      strokeAnimPlaying = true;
+      const playBtn = $('play-stroke-anim-btn');
+      if (playBtn) playBtn.textContent = '⏹ Dừng';
+      const cursor = $('hand-guide-cursor');
+      if (cursor) {
+        cursor.classList.remove('hidden');
+        cursor.style.display = 'block';
+        cursor.style.visibility = 'visible';
+        cursor.style.opacity = '1';
+      }
+
+      let idx = startIdx;
+      let phase = 'draw'; // 'draw' | 'pause'
+      let elapsed = 0;
+      let lastTs = null;
+      const BASE_PAUSE = 750;
+
+      const moveCursorTo = (pEl, pt) => {
+        if (!cursor || !pt) return;
+        const box = svg.parentElement;
+        if (!box) return;
+        const boxRect = box.getBoundingClientRect();
+        let placed = false;
+        try {
+          const screenCtm = pEl.getScreenCTM();
+          if (screenCtm) {
+            const svgPt = svg.createSVGPoint();
+            svgPt.x = pt.x;
+            svgPt.y = pt.y;
+            const screenPt = svgPt.matrixTransform(screenCtm);
+            const left = screenPt.x - boxRect.left;
+            const top = screenPt.y - boxRect.top;
+            if (Number.isFinite(left) && Number.isFinite(top)) {
+              cursor.style.left = `${left}px`;
+              cursor.style.top = `${top}px`;
+              placed = true;
+            }
+          }
+        } catch (e) {}
+        if (!placed) {
+          const svgRect = svg.getBoundingClientRect();
+          const left = svgRect.left - boxRect.left + (pt.x / 200) * svgRect.width;
+          const top = svgRect.top - boxRect.top + (pt.y / 200) * svgRect.height;
+          if (Number.isFinite(left) && Number.isFinite(top)) {
+            cursor.style.left = `${left}px`;
+            cursor.style.top = `${top}px`;
+          }
+        }
+      };
+
+      const step = (ts) => {
+        if (!strokeAnimPlaying) return;
+        const speed = Math.max(0.25, strokeAnimSpeed || 1.0);
+        if (lastTs === null) {
+          lastTs = ts;
+          elapsed = 0;
+          updateStepPill(idx + 1, total);
+          highlightStepItem(idx);
+          livePaths[idx].el.setAttribute('stroke', '#e11d48');
+        }
+        const dt = Math.min(100, Math.max(0, ts - lastTs));
+        lastTs = ts;
+        elapsed += dt;
+
+        const { el, len } = livePaths[idx];
+
+        if (phase === 'draw') {
+          const baseDuration = Math.max(1400, Math.min(2800, len * 9));
+          const duration = baseDuration / speed;
+          const progress = Math.min(1, elapsed / duration);
+          const eased = 1 - Math.pow(1 - progress, 2);
+          el.style.strokeDashoffset = `${len * (1 - eased)}`;
+          try {
+            const pt = el.getPointAtLength(len * eased);
+            moveCursorTo(el, pt);
+          } catch (e) {}
+
+          if (progress < 1) {
+            strokeAnimRaf = requestAnimationFrame(step);
+            return;
+          }
+          el.style.strokeDashoffset = '0';
+          el.setAttribute('stroke', '#818cf8');
+          if (idx >= endIdx) {
+            stopStrokeAnimation();
+            return;
+          }
+          phase = 'pause';
+          elapsed = 0;
+          strokeAnimRaf = requestAnimationFrame(step);
+          return;
+        }
+
+        // Brief pause between consecutive strokes
+        const pauseDuration = BASE_PAUSE / speed;
+        if (elapsed < pauseDuration) {
+          strokeAnimRaf = requestAnimationFrame(step);
+          return;
+        }
+        idx += 1;
+        phase = 'draw';
+        elapsed = 0;
+        updateStepPill(idx + 1, total);
+        highlightStepItem(idx);
+        livePaths[idx].el.setAttribute('stroke', '#e11d48');
+        strokeAnimRaf = requestAnimationFrame(step);
+      };
+
+      strokeAnimRaf = requestAnimationFrame(step);
+    }
+
+    function renderStrokeOverlay(scriptKey, item) {
+      $('toggle-stroke-btn').textContent = showStrokeOverlay ? 'Ẩn nét' : 'Hiện nét';
+      const svg = $('stroke-overlay-svg');
+      if (!showStrokeOverlay || !item) {
+        svg.style.opacity = '0';
+        svg.innerHTML = '';
+        updateStepPill(0, 0);
+        return;
+      }
+      svg.style.opacity = '1';
+      const char = item.char;
+      currentStrokePaths = buildStrokeAnimPaths(scriptKey, item);
+      updateStepPill(0, currentStrokePaths.length);
+
+      const defs = `<defs><marker id="sa" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#e11d48"></path></marker></defs>`;
+      const drawAnimPaths = (items) => items.map((obj, i) => {
+        const s = getStartPoint(obj.d);
+        return `<g ${obj.tf ? `transform="${obj.tf}"` : ''}>
+          <path d="${obj.d}" fill="none" stroke="#cbd5e1" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="6 5" opacity="0.7" marker-end="url(#sa)"></path>
+          <path class="anim-stroke-path" d="${obj.d}" fill="none" stroke="#e11d48" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="stroke-dasharray:0;stroke-dashoffset:0;opacity:0.92;"></path>
+          <circle cx="${s.x}" cy="${s.y}" r="11" fill="#e11d48" stroke="#fff" stroke-width="2"></circle>
+          <text x="${s.x}" y="${s.y + 4}" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">${i + 1}</text>
+        </g>`;
+      }).join('');
+
+      if (scriptKey === 'hiragana' && HIRAGANA_STROKE_PATHS[char]) {
+        svg.innerHTML = defs + drawAnimPaths(currentStrokePaths);
+        return;
+      }
+      if (DAKUON_BASE_MAP[char]) {
+        svg.innerHTML = defs + drawAnimPaths(currentStrokePaths);
+        return;
+      }
+      if (char.length === 2 && SMALL_YOON.has(char[1])) {
+        svg.innerHTML = defs + `
+          <rect x="14" y="28" width="84" height="140" rx="12" fill="none" stroke="#3730a3" stroke-width="2.5" stroke-dasharray="6 4"></rect>
+          <text x="56" y="185" text-anchor="middle" font-size="10.5" font-weight="700" fill="#3730a3">1. Chữ chính</text>
+          <rect x="108" y="76" width="76" height="92" rx="12" fill="none" stroke="#e11d48" stroke-width="2.5" stroke-dasharray="6 4"></rect>
+          <text x="146" y="185" text-anchor="middle" font-size="10.5" font-weight="700" fill="#e11d48">2. Chữ nhỏ</text>
+        ` + drawAnimPaths(currentStrokePaths);
+        return;
+      }
+      if (isKanjiScript(scriptKey)) {
+        svg.innerHTML = defs + `
+          <rect x="18" y="18" width="164" height="164" rx="12" fill="none" stroke="#3730a3" stroke-width="2" stroke-dasharray="6 5" opacity="0.45"></rect>
+          <line x1="18" y1="18" x2="182" y2="182" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 4"></line>
+          <line x1="182" y1="18" x2="18" y2="182" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 4"></line>
+          <rect x="52" y="6" width="96" height="20" rx="10" fill="#e11d48"></rect>
+          <text x="100" y="20" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">${item.strokeCount} nét • Điền tự cách</text>
+          <text x="100" y="194" text-anchor="middle" font-size="10" font-weight="700" fill="#3730a3">Trên → Dưới • Trái → Phải</text>
+        ` + drawAnimPaths(currentStrokePaths);
+        return;
+      }
+      svg.innerHTML = defs + `
+        <rect x="22" y="22" width="156" height="156" rx="14" fill="none" stroke="#e11d48" stroke-width="2" stroke-dasharray="6 5" opacity="0.5"></rect>
+        <text x="100" y="191" text-anchor="middle" font-size="10" font-weight="700" fill="#e11d48">Từ trên xuống • Trái sang phải</text>
+      ` + drawAnimPaths(currentStrokePaths);
+    }
+
+    function openCharModal(scriptKey, item) {
+      stopStrokeAnimation();
+      activeModalScript = scriptKey;
+      activeModalItem = item;
+      const isKanji = isKanjiScript(scriptKey);
+      $('modal-group-badge').textContent = `${SCRIPT_META[scriptKey].name} • ${getGroupLabel(scriptKey, item.group)}`;
+      $('modal-romaji-title').textContent = getDisplayLabel(item, scriptKey);
+      $('modal-char').textContent = item.char;
+      $('modal-romaji').textContent = isKanji ? item.meaning : item.romaji;
+      $('modal-ex-word').textContent = item.word;
+      $('modal-ex-reading').textContent = item.reading;
+      $('modal-ex-meaning').textContent = isKanji ? item.meaningEx : item.meaning;
+      $('canvas-guide-char').textContent = item.char;
+
+      const kInfo = $('modal-kanji-info');
+      if (isKanji) {
+        kInfo.classList.remove('hidden');
+        $('modal-kanji-hv').textContent = `Âm Hán Việt: ${item.hanViet}`;
+        $('modal-kanji-radical').textContent = `Bộ thủ: ${item.radical || '—'}`;
+        $('modal-kanji-readings').textContent = `On: ${item.onyomi || '—'}  •  Kun: ${item.kunyomi || '—'}`;
+      } else kInfo.classList.add('hidden');
+
+      const guide = getWritingGuide(scriptKey, item);
+      $('modal-stroke-count').textContent = guide.strokeCountText;
+      $('modal-stroke-steps').innerHTML = guide.steps.map((s, i) =>
+        `<li class="stroke-step-item" data-step-idx="${i}"><strong>${i + 1}.</strong> ${s}</li>`
+      ).join('');
+      $('modal-stroke-steps').querySelectorAll('.stroke-step-item').forEach((li) => {
+        li.addEventListener('click', () => playStrokeAnimation(Number(li.dataset.stepIdx)));
+      });
+      $('modal-pronounce-tip').textContent = guide.tip;
+
+      $('canvas-guide-char').classList.toggle('hidden', !showGuideChar);
+      $('toggle-guide-btn').textContent = showGuideChar ? 'Ẩn chữ mờ' : 'Hiện chữ mờ';
+      renderStrokeOverlay(scriptKey, item);
+      updateModalMasteredBtn();
+      $('char-modal').classList.remove('hidden');
+      setTimeout(() => { resizeCanvas(); clearCanvas(); }, 25);
+      AudioPlayer.speak(getSpeakText(item, scriptKey), null, $('modal-play-btn'));
+    }
+
+    function updateModalMasteredBtn() {
+      if (!activeModalItem) return;
+      const done = isItemMastered(activeModalScript, activeModalItem.char);
+      const b = $('modal-mastered-btn');
+      b.classList.toggle('done', done);
+      b.textContent = done ? '✓ Đã thuộc (Nhấn để bỏ)' : '✓ Đánh dấu đã thuộc';
+    }
+
+    function closeCharModal() {
+      stopStrokeAnimation();
+      AudioPlayer.stopAll();
+      $('char-modal').classList.add('hidden');
+      activeModalItem = null;
+    }
+
+    function resizeCanvas() {
+      const c = $('draw-canvas');
+      if (!c || !c.parentElement) return;
+      const r = c.parentElement.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      const dpr = window.devicePixelRatio || 1;
+      c.width = Math.floor(r.width * dpr);
+      c.height = Math.floor(r.height * dpr);
+      const ctx = c.getContext('2d');
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.scale(dpr, dpr);
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.lineWidth = 10;
+      ctx.strokeStyle = '#312e81'; ctx.fillStyle = '#312e81';
+      redrawStrokes();
+    }
+
+    function redrawStrokes() {
+      const c = $('draw-canvas');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, c.width, c.height); ctx.restore();
+      for (const s of strokeHistory) {
+        if (!s.length) continue;
+        if (s.length === 1) { ctx.beginPath(); ctx.arc(s[0].x, s[0].y, 4.5, 0, Math.PI * 2); ctx.fill(); }
+        else { ctx.beginPath(); ctx.moveTo(s[0].x, s[0].y); for (let i = 1; i < s.length; i++) ctx.lineTo(s[i].x, s[i].y); ctx.stroke(); }
+      }
+    }
+
+    function clearCanvas() { strokeHistory = []; currentStroke = null; redrawStrokes(); }
+    function undoCanvas() { if (strokeHistory.length) { strokeHistory.pop(); redrawStrokes(); } }
+
+    function initCanvasEvents() {
+      const c = $('draw-canvas');
+      const pt = (e) => {
+        const r = c.getBoundingClientRect();
+        const t = e.touches && e.touches.length ? e.touches[0] : e;
+        return { x: t.clientX - r.left, y: t.clientY - r.top };
+      };
+      const start = (e) => {
+        e.preventDefault(); isDrawing = true;
+        const p = pt(e); currentStroke = [p]; strokeHistory.push(currentStroke);
+        const ctx = c.getContext('2d'); ctx.beginPath(); ctx.arc(p.x, p.y, 4.5, 0, Math.PI * 2); ctx.fill();
+      };
+      const move = (e) => {
+        if (!isDrawing || !currentStroke) return;
+        e.preventDefault();
+        const p = pt(e); const prev = currentStroke[currentStroke.length - 1]; currentStroke.push(p);
+        const ctx = c.getContext('2d'); ctx.beginPath(); ctx.moveTo(prev.x, prev.y); ctx.lineTo(p.x, p.y); ctx.stroke();
+      };
+      const end = () => { isDrawing = false; currentStroke = null; };
+      c.addEventListener('mousedown', start); c.addEventListener('mousemove', move); window.addEventListener('mouseup', end);
+      c.addEventListener('touchstart', start, { passive: false }); c.addEventListener('touchmove', move, { passive: false }); c.addEventListener('touchend', end);
+      window.addEventListener('resize', () => { if (activeModalItem) resizeCanvas(); });
+    }
+
+    // =========================================================================
+    // 7. TAB 2: 3D FLASHCARDS
+    // =========================================================================
+    let fcDeck = [], fcIndex = 0, fcFlipped = false;
+
+    function rebuildFlashcardDeck(doShuffle = false) {
+      let list = filterByGroup(activeScript, $('fc-group-select').value || 'all');
+      if ($('fc-unmastered-only').checked) list = list.filter((x) => !isItemMastered(activeScript, x.char));
+      fcDeck = doShuffle ? shuffleArray(list) : list;
+      fcIndex = 0; fcFlipped = false;
+      renderFlashcard();
+    }
+
+    function renderFlashcard() {
+      if (!fcDeck.length) {
+        $('fc-card-wrap').classList.add('hidden'); $('fc-controls').classList.add('hidden'); $('fc-empty').classList.remove('hidden');
+        $('fc-counter').textContent = '0 / 0'; return;
+      }
+      $('fc-card-wrap').classList.remove('hidden'); $('fc-controls').classList.remove('hidden'); $('fc-empty').classList.add('hidden');
+      const item = fcDeck[fcIndex % fcDeck.length];
+      const isKanji = isKanjiScript(activeScript);
+      const done = isItemMastered(activeScript, item.char);
+      $('fc-counter').textContent = `${fcIndex + 1} / ${fcDeck.length}`;
+      $('fc-group-badge').textContent = getGroupLabel(activeScript, item.group);
+      $('fc-mastered-badge').classList.toggle('hidden', !done);
+      $('fc-front-char').textContent = item.char;
+      $('fc-back-primary').textContent = isKanji ? item.hanViet : item.romaji;
+      $('fc-back-sub').textContent = isKanji ? item.meaning : item.char;
+      if (isKanji) {
+        $('fc-back-extra').textContent = `On: ${item.onyomi || '—'} • Kun: ${item.kunyomi || '—'}`;
+        $('fc-back-extra').classList.remove('hidden');
+      } else $('fc-back-extra').classList.add('hidden');
+      $('fc-back-word').textContent = item.word;
+      $('fc-back-reading').textContent = item.reading;
+      $('fc-back-meaning').textContent = isKanji ? item.meaningEx : item.meaning;
+      $('fc-card-inner').classList.toggle('flipped', fcFlipped);
+      const mb = $('fc-toggle-mastered-btn');
+      mb.classList.toggle('done', done);
+      mb.textContent = done ? '✓ Đã thuộc (Nhấn để bỏ)' : '✓ Đánh dấu đã thuộc';
+    }
+
+    // =========================================================================
+    // 8. TAB 3: QUIZ WITH STRICT GROUP ISOLATION
+    // =========================================================================
+    const DIFF_CONFIG = {
+      easy: { label: 'Dễ', options: 4, desc: '4 đáp án • Không giới hạn nghe lại' },
+      medium: { label: 'Trung bình', options: 4, desc: '4 đáp án • Không giới hạn nghe lại' },
+      hard: { label: 'Khó', options: 6, desc: 'Tối đa 6 đáp án (giới hạn theo kích thước nhóm chữ)' },
+    };
+    let quizMode = 'audio-to-char', quizDiff = 'medium', quizTimeLimit = 10, quizAutoAdvance = true;
+    let quizGroupKey = 'all', currentGroupPool = [], quizQuestions = [], quizIndex = 0, quizScore = 0, quizWrong = [];
+    let quizLocked = false, quizTimerInterval = null, autoAdvanceTimer = null, quizTimeLeft = 0;
+
+    function clearQuizTimers() {
+      if (quizTimerInterval) { clearInterval(quizTimerInterval); quizTimerInterval = null; }
+      if (autoAdvanceTimer) { clearTimeout(autoAdvanceTimer); autoAdvanceTimer = null; }
+    }
+
+    function syncQuizTimerControls() {
+      $('quiz-timer-display').textContent = quizTimeLimit <= 0 ? 'Tắt' : `${quizTimeLimit} giây`;
+      if (quizTimeLimit > 0) $('quiz-timer-slider').value = String(quizTimeLimit);
+      document.querySelectorAll('.qtime-btn').forEach((b) => b.classList.toggle('active', Number(b.dataset.qtime) === quizTimeLimit));
+    }
+
+    function syncQuizAutoPill() {
+      const p = $('quiz-auto-pill');
+      p.textContent = quizAutoAdvance ? 'Tự động: BẬT' : 'Tự động: TẮT';
+      p.className = quizAutoAdvance ? 'pill pill-brand' : 'pill';
+    }
+
+    function applyDifficulty(diff) {
+      if (!DIFF_CONFIG[diff]) return;
+      quizDiff = diff;
+      try { localStorage.setItem(STORAGE_KEYS.quizDiff, diff); } catch (e) {}
+      document.querySelectorAll('.qdiff-btn').forEach((b) => b.classList.toggle('active', b.dataset.qdiff === quizDiff));
+      $('quiz-diff-desc').textContent = DIFF_CONFIG[quizDiff].desc;
+    }
+
+    function loadQuizPrefs() {
+      try {
+        const d = localStorage.getItem(STORAGE_KEYS.quizDiff);
+        if (d && DIFF_CONFIG[d]) quizDiff = d;
+        const t = localStorage.getItem(STORAGE_KEYS.timer);
+        if (t !== null && !Number.isNaN(Number(t))) quizTimeLimit = Math.max(0, Math.min(60, Number(t)));
+        const a = localStorage.getItem(STORAGE_KEYS.autoAdvance);
+        if (a !== null) quizAutoAdvance = a === 'true';
+      } catch (e) {}
+      applyDifficulty(quizDiff);
+      syncQuizTimerControls();
+      $('quiz-auto-advance-toggle').checked = quizAutoAdvance;
+      syncQuizAutoPill();
+    }
+
+    function startQuiz() {
+      clearQuizTimers();
+      AudioPlayer.unlock();
+      quizGroupKey = $('quiz-group').value || 'all';
+      try { localStorage.setItem(STORAGE_KEYS.quizGroup, quizGroupKey); } catch (e) {}
+      currentGroupPool = filterByGroup(activeScript, quizGroupKey);
+      const countVal = $('quiz-count').value;
+      const limit = countVal === 'all' ? currentGroupPool.length : Math.min(Number(countVal), currentGroupPool.length);
+      quizQuestions = shuffleArray(currentGroupPool).slice(0, limit);
+      quizIndex = 0; quizScore = 0; quizWrong = [];
+      $('quiz-setup').classList.add('hidden');
+      $('quiz-summary').classList.add('hidden');
+      $('quiz-playing').classList.remove('hidden');
+      renderQuizQuestion();
+    }
+
+    function goToNextQuizQuestion() {
+      AudioPlayer.unlock();
+      clearQuizTimers();
+      quizIndex++;
+      if (quizIndex >= quizQuestions.length) showQuizSummary();
+      else renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      clearQuizTimers();
+      quizLocked = false;
+      $('quiz-status-banner').classList.add('hidden');
+      $('quiz-next-wrap').classList.add('hidden');
+      const cfg = DIFF_CONFIG[quizDiff];
+      const q = quizQuestions[quizIndex];
+      const isKanji = isKanjiScript(activeScript);
+      $('quiz-progress-text').textContent = `Câu ${quizIndex + 1} / ${quizQuestions.length}`;
+      $('quiz-group-badge').textContent = `Hệ chữ & Nhóm đang luyện: ${getActiveMeta().name} • ${getGroupLabel(activeScript, quizGroupKey)} (${currentGroupPool.length} chữ)`;
+      $('quiz-diff-badge').textContent = cfg.label;
+      $('quiz-score').textContent = quizScore;
+      $('quiz-progress-bar').style.width = `${Math.round((quizIndex / quizQuestions.length) * 100)}%`;
+
+      const box = $('quiz-question-display');
+      box.innerHTML = '';
+      if (quizMode === 'char-to-meaning') {
+        $('quiz-prompt-label').textContent = isKanji ? 'Chọn âm Hán Việt & nghĩa đúng' : 'Chọn cách đọc Romaji đúng';
+        box.innerHTML = `<span class="font-jp" style="font-size:78px;font-weight:700;">${q.char}</span>`;
+      } else if (quizMode === 'meaning-to-char') {
+        $('quiz-prompt-label').textContent = 'Chọn chữ tương ứng';
+        box.innerHTML = `<span style="font-size:${isKanji ? '26px' : '56px'};font-weight:800;color:var(--brand-700);">${getDisplayLabel(q)}</span>`;
+      } else {
+        $('quiz-prompt-label').textContent = 'Nghe âm thanh và chọn chữ';
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn-primary';
+        btn.style.cssText = 'width:88px;height:88px;border-radius:999px;font-size:34px;padding:0;';
+        btn.textContent = '🔊';
+        btn.addEventListener('click', () => AudioPlayer.speak(getSpeakText(q), null, btn));
+        box.appendChild(btn);
+        AudioPlayer.speak(getSpeakText(q), null, btn);
+      }
+
+      // STRICT GROUP ISOLATION: ALL choices come ONLY from currentGroupPool
+      const targetChoices = Math.min(cfg.options, currentGroupPool.length);
+      const distractors = shuffleArray(currentGroupPool.filter((x) => x.char !== q.char)).slice(0, Math.max(0, targetChoices - 1));
+      const opts = shuffleArray([q, ...distractors]);
+      const optBox = $('quiz-options');
+      optBox.className = opts.length > 4 ? 'quiz-grid-6' : 'quiz-grid-4';
+      optBox.innerHTML = opts.map((o) => {
+        const label = quizMode === 'char-to-meaning' ? getDisplayLabel(o) : o.char;
+        const size = quizMode === 'char-to-meaning' ? (isKanji ? '14px' : '22px') : '34px';
+        return `<button type="button" data-ans="${o.char}" class="quiz-opt ${quizMode === 'char-to-meaning' ? '' : 'font-jp'}" style="font-size:${size};">${label}</button>`;
+      }).join('');
+      optBox.querySelectorAll('.quiz-opt').forEach((b) => b.addEventListener('click', () => handleQuizAnswer(b, q)));
+
+      if (quizTimeLimit <= 0) {
+        $('quiz-timer-badge').classList.add('hidden');
+        $('quiz-timer-track').classList.add('hidden');
+        return;
+      }
+      $('quiz-timer-badge').classList.remove('hidden');
+      $('quiz-timer-track').classList.remove('hidden');
+      quizTimeLeft = quizTimeLimit;
+      updateTimerUI();
+      quizTimerInterval = setInterval(() => {
+        if (quizLocked) { clearInterval(quizTimerInterval); quizTimerInterval = null; return; }
+        quizTimeLeft = Math.max(0, quizTimeLeft - 0.1);
+        updateTimerUI();
+        if (quizTimeLeft <= 0) {
+          clearInterval(quizTimerInterval); quizTimerInterval = null;
+          handleQuizTimeout(q);
+        }
+      }, 100);
+    }
+
+    function updateTimerUI() {
+      $('quiz-timer-text').textContent = `${Math.max(0, Math.ceil(quizTimeLeft))}s`;
+      const pct = quizTimeLimit > 0 ? Math.max(0, Math.min(100, (quizTimeLeft / quizTimeLimit) * 100)) : 0;
+      const bar = $('quiz-timer-bar');
+      bar.style.width = `${pct}%`;
+      bar.style.background = quizTimeLeft <= 3 ? 'var(--sakura-500)' : pct <= 50 ? '#f59e0b' : 'var(--brand-600)';
+      $('quiz-timer-badge').className = quizTimeLeft <= 3 ? 'pill pill-rose' : pct <= 50 ? 'pill pill-amber' : 'pill pill-brand';
+    }
+
+    function revealCorrect(correctChar) {
+      document.querySelectorAll('.quiz-opt').forEach((b) => {
+        b.disabled = true;
+        if (b.dataset.ans === correctChar) b.classList.add('correct');
+      });
+    }
+
+    function handleQuizAnswer(btn, q) {
+      if (quizLocked) return;
+      quizLocked = true; clearQuizTimers(); revealCorrect(q.char);
+      const banner = $('quiz-status-banner');
+      if (btn.dataset.ans === q.char) {
+        quizScore++;
+        banner.style.cssText = 'padding:10px 14px;border-radius:12px;font-size:13px;font-weight:700;background:var(--emerald-50);border:1px solid var(--emerald-200);color:var(--emerald-700);';
+        banner.textContent = quizAutoAdvance ? 'Đúng rồi! Tự động chuyển câu...' : `Đúng rồi! ${q.char} — ${getDisplayLabel(q)}.`;
+        if (quizAutoAdvance) autoAdvanceTimer = setTimeout(goToNextQuizQuestion, 1000);
+      } else {
+        if (!quizWrong.some((x) => x.char === q.char)) quizWrong.push(q);
+        btn.classList.add('wrong');
+        banner.style.cssText = 'padding:10px 14px;border-radius:12px;font-size:13px;font-weight:700;background:var(--sakura-50);border:1px solid var(--sakura-200);color:var(--sakura-600);';
+        banner.textContent = `✗ Chưa đúng! Đáp án đúng: ${q.char} — ${getDisplayLabel(q)}.`;
+      }
+      banner.classList.remove('hidden');
+      $('quiz-score').textContent = quizScore;
+      $('quiz-next-wrap').classList.remove('hidden');
+    }
+
+    function handleQuizTimeout(q) {
+      if (quizLocked) return;
+      quizLocked = true; clearQuizTimers(); revealCorrect(q.char);
+      if (!quizWrong.some((x) => x.char === q.char)) quizWrong.push(q);
+      const banner = $('quiz-status-banner');
+      banner.style.cssText = 'padding:10px 14px;border-radius:12px;font-size:13px;font-weight:700;background:var(--sakura-50);border:1px solid var(--sakura-200);color:var(--sakura-600);';
+      banner.textContent = quizAutoAdvance ? `⏰ Hết giờ! Đáp án đúng: ${q.char} — ${getDisplayLabel(q)}. Tự động chuyển câu...` : `⏰ Hết giờ! Đáp án đúng: ${q.char} — ${getDisplayLabel(q)}.`;
+      banner.classList.remove('hidden');
+      $('quiz-next-wrap').classList.remove('hidden');
+      AudioPlayer.speak(getSpeakText(q), null);
+      if (quizAutoAdvance) autoAdvanceTimer = setTimeout(goToNextQuizQuestion, 1500);
+    }
+
+    function showQuizSummary() {
+      clearQuizTimers();
+      $('quiz-playing').classList.add('hidden');
+      $('quiz-summary').classList.remove('hidden');
+      const total = quizQuestions.length;
+      const pct = total ? Math.round((quizScore / total) * 100) : 0;
+      $('sum-score').textContent = `${quizScore}/${total}`;
+      $('sum-percent').textContent = `${pct}%`;
+      $('sum-wrong-count').textContent = quizWrong.length;
+      $('quiz-result-emoji').textContent = pct >= 90 ? '🏆' : pct >= 70 ? '🎉' : '💪';
+      $('quiz-result-msg').textContent = pct >= 90 ? 'Xuất sắc!' : pct >= 70 ? 'Làm rất tốt!' : 'Cố lên, luyện thêm chút nữa nhé!';
+      if (quizWrong.length) {
+        $('quiz-wrong-section').classList.remove('hidden');
+        $('quiz-wrong-list').innerHTML = quizWrong.map((w) =>
+          `<button type="button" data-speak="${getSpeakText(w)}" class="pill pill-rose" style="cursor:pointer;padding:6px 10px;font-size:13px;">
+            <span class="font-jp">${w.char}</span><span>(${getDisplayLabel(w)})</span>
+          </button>`
+        ).join('');
+        $('quiz-wrong-list').querySelectorAll('button').forEach((b) => b.addEventListener('click', () => AudioPlayer.speak(b.dataset.speak, null, b)));
+      } else $('quiz-wrong-section').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 9. TAB 4: KIẾN THỨC (N5 & N4 SEPARATED)
+    // =========================================================================
+    const RADICALS_DATA = [
+      { char: '亻', name: 'Nhân đứng', meaning: 'Người', pos: 'Trái', ex: '休, 作, 使' },
+      { char: '氵', name: 'Thủy 3 chấm', meaning: 'Nước', pos: 'Trái', ex: '海, 泳, 泣' },
+      { char: '木', name: 'Mộc', meaning: 'Cây, gỗ', pos: 'Trái / Dưới', ex: '校, 林, 森' },
+      { char: '火', name: 'Hỏa', meaning: 'Lửa', pos: 'Trái / Dưới', ex: '焼, 灯, 炎' },
+      { char: '土', name: 'Thổ', meaning: 'Đất', pos: 'Trái / Dưới', ex: '地, 場, 坂' },
+      { char: '口', name: 'Khẩu', meaning: 'Miệng', pos: 'Trái / Trên', ex: '味, 唱, 問' },
+      { char: '心', name: 'Tâm', meaning: 'Tim, cảm xúc', pos: 'Dưới / Trái', ex: '思, 忘, 忙' },
+      { char: '扌', name: 'Thủ', meaning: 'Tay', pos: 'Trái', ex: '持, 押, 招' },
+      { char: '日', name: 'Nhật', meaning: 'Mặt trời', pos: 'Trái / Trên', ex: '明, 時, 晴' },
+      { char: '金', name: 'Kim', meaning: 'Vàng, kim loại', pos: 'Trái', ex: '銀, 鉄, 針' },
+      { char: '艹', name: 'Thảo đầu', meaning: 'Cỏ, cây', pos: 'Trên', ex: '花, 茶, 薬' },
+      { char: '宀', name: 'Miên', meaning: 'Mái nhà', pos: 'Trên', ex: '家, 安, 室' },
+      { char: '雨', name: 'Vũ', meaning: 'Mưa', pos: 'Trên', ex: '雪, 電, 雲' },
+      { char: '疒', name: 'Nạch', meaning: 'Bệnh tật', pos: 'Trên trái', ex: '病, 痛, 疲' },
+      { char: '門', name: 'Môn', meaning: 'Cổng', pos: 'Bao ngoài', ex: '開, 閉, 間' },
+    ];
+    const PRONOUNCE_RULES = [
+      { title: 'Trường âm (Chōon)', desc: 'Kéo dài nguyên âm gấp đôi độ dài 1 âm tiết. Trong Katakana dùng gạch ngang ー.', examples: [{ jp: 'おばあさん', vi: 'Bà (a dài)' }, { jp: 'コーヒー', vi: 'Cà phê' }] },
+      { title: 'Âm ngắt (Sokuon - っ)', desc: 'Nghỉ đúng 1 nhịp trước khi bật phụ âm sau, tạo cảm giác gấp giọng.', examples: [{ jp: 'きって', vi: 'Con tem' }, { jp: 'ざっし', vi: 'Tạp chí' }] },
+      { title: 'Quy tắc chữ ん (N)', desc: 'ん đổi âm tùy chữ đứng sau: đọc /m/ trước b/p/m, đọc /ng/ trước k/g.', examples: [{ jp: 'しんぶん', vi: 'Báo (shinbun)' }, { jp: 'さんぽ', vi: 'Đi dạo (sampo)' }] },
+      { title: 'Trọng âm (Pitch Accent)', desc: 'Cùng chữ Hiragana nhưng lên/xuống giọng khác nhau sẽ đổi hoàn toàn nghĩa.', examples: [{ jp: 'はし (đũa)', vi: 'Hạ giọng: HA-shi' }, { jp: 'あめ (mưa)', vi: 'Hạ giọng: A-me' }] },
+    ];
+    const GRAMMAR_N5 = [
+      { pattern: '〜は〜です / じゃありません', meaning: 'Khẳng định / phủ định danh từ lịch sự', ex: '私は学生です。', read: 'Watashi wa gakusei desu.', vi: 'Tôi là học sinh.' },
+      { pattern: '〜ています', meaning: 'Đang làm gì / trạng thái duy trì', ex: '日本語を勉強しています。', read: 'Nihongo o benkyou shite imasu.', vi: 'Tôi đang học tiếng Nhật.' },
+      { pattern: '〜てください', meaning: 'Yêu cầu, nhờ vả lịch sự', ex: 'ちょっと待ってください。', read: 'Chotto matte kudasai.', vi: 'Xin hãy đợi một chút.' },
+      { pattern: '〜たいです', meaning: 'Mong muốn làm điều gì', ex: '日本へ行きたいです。', read: 'Nihon e ikitai desu.', vi: 'Tôi muốn đi Nhật.' },
+    ];
+    const GRAMMAR_N4 = [
+      { pattern: '〜てみる', meaning: 'Làm thử để trải nghiệm', ex: 'この料理を食べてみます。', read: 'Kono ryouri o tabete mimasu.', vi: 'Tôi sẽ ăn thử món này.' },
+      { pattern: '〜と思う', meaning: 'Nêu ý kiến cá nhân: tôi nghĩ rằng', ex: '明日は雨だと思います。', read: 'Ashita wa ame da to omoimasu.', vi: 'Tôi nghĩ ngày mai trời mưa.' },
+      { pattern: '〜ながら', meaning: 'Vừa làm A vừa làm B', ex: '音楽を聞きながら勉強します。', read: 'Ongaku o kikinagara benkyou shimasu.', vi: 'Tôi vừa nghe nhạc vừa học.' },
+      { pattern: '〜のに', meaning: 'Mặc dù... vậy mà...', ex: '薬を飲んだのに、まだ痛いです。', read: 'Kusuri o nonda noni, mada itai desu.', vi: 'Dù đã uống thuốc nhưng vẫn đau.' },
+    ];
+    const PHRASES_N5 = [
+      { jp: 'おはようございます', romaji: 'Ohayou gozaimasu', vi: 'Chào buổi sáng' },
+      { jp: 'ありがとうございます', romaji: 'Arigatou gozaimasu', vi: 'Cảm ơn nhiều' },
+      { jp: 'これはいくらですか', romaji: 'Kore wa ikura desu ka', vi: 'Cái này bao nhiêu tiền?' },
+    ];
+    const PHRASES_N4 = [
+      { jp: 'お疲れ様です', romaji: 'Otsukaresama desu', vi: 'Cảm ơn bạn đã vất vả rồi' },
+      { jp: 'お会計お願いします', romaji: 'Okaikei onegaishimasu', vi: 'Cho tôi tính tiền nhé' },
+      { jp: 'ゆっくり話してください', romaji: 'Yukkuri hanashite kudasai', vi: 'Xin hãy nói chậm một chút' },
+    ];
+
+    let activeKnowledgeSub = 'radicals';
+
+    function renderKnowledgeTab() {
+      const box = $('knowledge-content');
+      if (activeKnowledgeSub === 'radicals') {
+        box.innerHTML = `
+          <div class="card" style="padding:18px;">
+            <h3 style="margin:0 0 12px;font-size:15px;">15 Bộ thủ Kanji thông dụng nhất</h3>
+            <div class="k-grid-rad">${RADICALS_DATA.map((r) => `
+              <div style="background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:10px;text-align:center;">
+                <div class="font-jp" style="font-size:28px;font-weight:700;color:var(--brand-700);">${r.char}</div>
+                <div style="font-size:12px;font-weight:800;">${r.name}</div>
+                <div style="font-size:11px;color:var(--text-muted);">${r.meaning}</div>
+                <div class="font-jp" style="font-size:11px;font-weight:700;color:var(--sakura-600);margin-top:2px;">${r.ex}</div>
+              </div>`).join('')}</div>
+          </div>
+          <div class="card" style="padding:18px;">
+            <h3 style="margin:0 0 10px;font-size:15px;">Lục thư (6 nguyên tắc cấu tạo chữ Hán)</h3>
+            <div class="k-grid-2" style="font-size:12.5px;gap:8px;">
+              <div class="guide-banner theme-sky" style="margin:0;"><strong>1. Tượng hình:</strong> Vẽ sự vật thật (日, 月, 山, 川).</div>
+              <div class="guide-banner theme-emerald" style="margin:0;"><strong>2. Chỉ sự:</strong> Khái niệm trừu tượng (上, 下, 中, 本).</div>
+              <div class="guide-banner theme-amber" style="margin:0;"><strong>3. Hội ý:</strong> Ghép ý 2 chữ (明 = 日 + 月).</div>
+              <div class="guide-banner theme-violet" style="margin:0;"><strong>4. Hình thanh:</strong> 1 phần chỉ nghĩa + 1 phần chỉ âm (問, 働).</div>
+              <div class="guide-banner theme-sakura" style="margin:0;"><strong>5. Chuyển chú:</strong> Mở rộng nghĩa gốc sang nghĩa liên quan.</div>
+              <div class="guide-banner theme-indigo" style="margin:0;"><strong>6. Giả tá:</strong> Mượn âm chữ sẵn có ghi từ khác.</div>
+            </div>
+          </div>`;
+      } else if (activeKnowledgeSub === 'pronounce') {
+        box.innerHTML = `<div class="k-grid-2">${PRONOUNCE_RULES.map((r) => `
+          <div class="card" style="padding:16px;">
+            <h3 style="margin:0 0 6px;font-size:14.5px;color:var(--brand-700);">${r.title}</h3>
+            <p style="margin:0 0 10px;font-size:12.5px;color:#475569;line-height:1.5;">${r.desc}</p>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              ${r.examples.map((ex) => `<button type="button" data-speak="${ex.jp}" data-rate="1.0" class="choice-btn k-speak-btn" style="text-align:left;">
+                <div class="font-jp" style="font-size:14px;">${ex.jp} 🔊</div>
+                <div style="font-size:11px;color:var(--text-muted);font-weight:500;">${ex.vi}</div>
+              </button>`).join('')}
+            </div>
+          </div>`).join('')}</div>`;
+      } else if (activeKnowledgeSub === 'grammar_n5' || activeKnowledgeSub === 'grammar_n4') {
+        const list = activeKnowledgeSub === 'grammar_n5' ? GRAMMAR_N5 : GRAMMAR_N4;
+        const lv = activeKnowledgeSub === 'grammar_n5' ? 'N5' : 'N4';
+        const pillCls = lv === 'N5' ? 'pill-emerald' : 'pill-brand';
+        box.innerHTML = `<div class="k-grid-2">${list.map((g) => `
+          <div class="card" style="padding:16px;display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <strong style="font-size:14px;">${g.pattern}</strong>
+              <span class="pill ${pillCls}">${lv}</span>
+            </div>
+            <div style="font-size:12.5px;color:#475569;">${g.meaning}</div>
+            <div style="background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <div>
+                <div class="font-jp" style="font-size:14.5px;font-weight:700;">${g.ex}</div>
+                <div style="font-size:11px;color:var(--text-muted);">${g.read}</div>
+                <div style="font-size:12px;font-weight:700;color:var(--brand-700);">${g.vi}</div>
+              </div>
+              <button type="button" data-speak="${g.ex}" data-rate="1.0" class="btn-secondary k-speak-btn" style="width:36px;height:36px;padding:0;border-radius:999px;flex-shrink:0;" aria-label="Nghe ví dụ">🔊</button>
+            </div>
+          </div>`).join('')}</div>`;
+      } else {
+        const renderPhrases = (title, pillCls, items) => `
+          <div class="card" style="padding:16px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+              <h3 style="margin:0;font-size:14.5px;">${title}</h3>
+              <span class="pill ${pillCls}">${title.slice(0, 2)}</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              ${items.map((p) => `
+                <div style="background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                  <div>
+                    <div class="font-jp" style="font-size:14.5px;font-weight:700;">${p.jp}</div>
+                    <div style="font-size:11px;color:var(--text-muted);">${p.romaji}</div>
+                    <div style="font-size:12px;font-weight:700;color:var(--emerald-700);">${p.vi}</div>
+                  </div>
+                  <div style="display:flex;gap:5px;flex-shrink:0;">
+                    <button type="button" data-speak="${p.jp}" data-rate="1.0" class="btn-primary k-speak-btn" style="padding:7px 9px;font-size:12px;" aria-label="Nghe chuẩn">🔊</button>
+                    <button type="button" data-speak="${p.jp}" data-rate="0.75" class="btn-secondary k-speak-btn" style="padding:7px 9px;font-size:12px;" aria-label="Nghe chậm">🐢</button>
+                  </div>
+                </div>`).join('')}
+            </div>
+          </div>`;
+        box.innerHTML = `<div class="k-grid-2">
+          ${renderPhrases('N5 • Giao tiếp cơ bản', 'pill-emerald', PHRASES_N5)}
+          ${renderPhrases('N4 • Giao tiếp thực tế', 'pill-brand', PHRASES_N4)}
+        </div>`;
+      }
+    }
+
+    // =========================================================================
+    // 10. NAVIGATION & BOOTSTRAP
+    // =========================================================================
+    function switchTab(tab) {
+      AudioPlayer.stopAll();
+      if (tab !== 'quiz') clearQuizTimers();
+      ['chart', 'flashcard', 'quiz', 'knowledge'].forEach((t) => $(`tab-${t}`).classList.toggle('hidden', t !== tab));
+      document.querySelectorAll('.nav-tab-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
+      if (tab === 'flashcard') renderFlashcard();
+      if (tab === 'knowledge') renderKnowledgeTab();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      AudioPlayer.init();
+      loadProgress();
+      loadStrokeSpeed();
+      renderChartFilterBar();
+      renderChart();
+      populateGroupSelects();
+      loadQuizPrefs();
+      rebuildFlashcardDeck(false);
+      initCanvasEvents();
+
+      document.querySelectorAll('.nav-tab-btn').forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+      document.querySelectorAll('.script-btn[data-script]').forEach((b) => b.addEventListener('click', () => switchScript(b.dataset.script)));
+      document.querySelectorAll('.ksub-btn').forEach((b) => b.addEventListener('click', () => {
+        activeKnowledgeSub = b.dataset.ksub;
+        document.querySelectorAll('.ksub-btn').forEach((x) => x.classList.toggle('active', x.dataset.ksub === activeKnowledgeSub));
+        renderKnowledgeTab();
+      }));
+
+      // Single delegated click listener for all audio buttons inside "Kiến thức"
+      $('knowledge-content').addEventListener('click', (e) => {
+        const btn = e.target.closest('.k-speak-btn[data-speak]');
+        if (!btn) return;
+        const rate = parseFloat(btn.dataset.rate);
+        AudioPlayer.speak(btn.dataset.speak, Number.isFinite(rate) ? rate : AudioPlayer.speed, btn);
+      });
+      $('audio-speed-btn').addEventListener('click', () => AudioPlayer.toggleSpeed());
+      $('test-audio-btn').addEventListener('click', (e) => AudioPlayer.speak(getActiveMeta().testChar, null, e.currentTarget, true));
+
+      // Flashcards
+      $('fc-group-select').addEventListener('change', () => rebuildFlashcardDeck(false));
+      $('fc-unmastered-only').addEventListener('change', () => rebuildFlashcardDeck(false));
+      $('fc-shuffle-btn').addEventListener('click', () => rebuildFlashcardDeck(true));
+      $('fc-card-wrap').addEventListener('click', () => { fcFlipped = !fcFlipped; $('fc-card-inner').classList.toggle('flipped', fcFlipped); });
+      $('fc-prev-btn').addEventListener('click', () => { if (!fcDeck.length) return; fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length; fcFlipped = false; renderFlashcard(); });
+      $('fc-next-btn').addEventListener('click', () => { if (!fcDeck.length) return; fcIndex = (fcIndex + 1) % fcDeck.length; fcFlipped = false; renderFlashcard(); });
+      $('fc-toggle-mastered-btn').addEventListener('click', () => { const it = fcDeck[fcIndex]; if (it) toggleMastered(activeScript, it.char); });
+      $('fc-speak-btn').addEventListener('click', (e) => { e.stopPropagation(); const it = fcDeck[fcIndex]; if (it) AudioPlayer.speak(getSpeakText(it), null, e.currentTarget); });
+      $('fc-speak-slow-btn').addEventListener('click', (e) => { e.stopPropagation(); const it = fcDeck[fcIndex]; if (it) AudioPlayer.speak(getSpeakText(it), 0.75, e.currentTarget); });
+
+      // Modal
+      $('modal-close-btn').addEventListener('click', closeCharModal);
+      $('char-modal').addEventListener('click', (e) => { if (e.target === $('char-modal')) closeCharModal(); });
+      $('modal-play-btn').addEventListener('click', (e) => { if (activeModalItem) AudioPlayer.speak(getSpeakText(activeModalItem, activeModalScript), 1.0, e.currentTarget); });
+      $('modal-play-slow-btn').addEventListener('click', (e) => { if (activeModalItem) AudioPlayer.speak(getSpeakText(activeModalItem, activeModalScript), 0.75, e.currentTarget); });
+      $('modal-play-ex-btn').addEventListener('click', (e) => { if (activeModalItem) AudioPlayer.speak(activeModalItem.word, null, e.currentTarget); });
+      $('modal-mastered-btn').addEventListener('click', () => { if (activeModalItem) toggleMastered(activeModalScript, activeModalItem.char); });
+      $('toggle-guide-btn').addEventListener('click', () => { showGuideChar = !showGuideChar; $('canvas-guide-char').classList.toggle('hidden', !showGuideChar); $('toggle-guide-btn').textContent = showGuideChar ? 'Ẩn chữ mờ' : 'Hiện chữ mờ'; });
+      $('toggle-stroke-btn').addEventListener('click', () => { stopStrokeAnimation(); showStrokeOverlay = !showStrokeOverlay; renderStrokeOverlay(activeModalScript, activeModalItem); });
+      $('play-stroke-anim-btn').addEventListener('click', () => {
+        if (strokeAnimPlaying) stopStrokeAnimation();
+        else playStrokeAnimation(null);
+      });
+      $('stroke-speed-btn').addEventListener('click', cycleStrokeSpeed);
+      $('canvas-undo-btn').addEventListener('click', undoCanvas);
+      $('canvas-clear-btn').addEventListener('click', clearCanvas);
+
+      // Quiz
+      document.querySelectorAll('.qmode-btn').forEach((b) => b.addEventListener('click', () => {
+        quizMode = b.dataset.qmode;
+        document.querySelectorAll('.qmode-btn').forEach((x) => x.classList.toggle('active', x.dataset.qmode === quizMode));
+      }));
+      document.querySelectorAll('.qdiff-btn').forEach((b) => b.addEventListener('click', () => applyDifficulty(b.dataset.qdiff)));
+      document.querySelectorAll('.qtime-btn').forEach((b) => b.addEventListener('click', () => {
+        quizTimeLimit = Number(b.dataset.qtime);
+        try { localStorage.setItem(STORAGE_KEYS.timer, String(quizTimeLimit)); } catch (e) {}
+        syncQuizTimerControls();
+      }));
+      $('quiz-timer-slider').addEventListener('input', (e) => {
+        quizTimeLimit = Number(e.target.value);
+        try { localStorage.setItem(STORAGE_KEYS.timer, String(quizTimeLimit)); } catch (err) {}
+        syncQuizTimerControls();
+      });
+      $('quiz-auto-advance-toggle').addEventListener('change', (e) => {
+        quizAutoAdvance = e.target.checked;
+        try { localStorage.setItem(STORAGE_KEYS.autoAdvance, String(quizAutoAdvance)); } catch (err) {}
+        syncQuizAutoPill();
+      });
+      $('quiz-auto-pill').addEventListener('click', () => {
+        quizAutoAdvance = !quizAutoAdvance;
+        try { localStorage.setItem(STORAGE_KEYS.autoAdvance, String(quizAutoAdvance)); } catch (e) {}
+        $('quiz-auto-advance-toggle').checked = quizAutoAdvance;
+        syncQuizAutoPill();
+        showToast(quizAutoAdvance ? 'Đã bật tự động chuyển câu' : 'Đã tắt tự động chuyển câu', '⚡');
+      });
+      $('quiz-start-btn').addEventListener('click', startQuiz);
+      $('quiz-next-btn').addEventListener('click', goToNextQuizQuestion);
+      $('quiz-exit-btn').addEventListener('click', () => {
+        clearQuizTimers(); AudioPlayer.stopAll();
+        $('quiz-playing').classList.add('hidden'); $('quiz-setup').classList.remove('hidden');
+      });
+      $('quiz-restart-btn').addEventListener('click', startQuiz);
+      $('quiz-setup-btn').addEventListener('click', () => {
+        clearQuizTimers();
+        $('quiz-summary').classList.add('hidden'); $('quiz-setup').classList.remove('hidden');
+      });
+    });
+  </script>
+</body>
+</html>
